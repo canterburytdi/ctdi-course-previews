@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A free introduction to digital marketing from CTDI — covering audience strategy, content, SEO, paid media, social, and analytics. No prior knowledge required.">
+<title>Digital Marketing | CTDI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0a0a0a;--white:#ffffff;
+  --cyan:#00B4D8;--cyan-dark:#0096C7;--cyan-deep:#0077A8;
+  --success:#3dba6f;
+  --charcoal:#111111;--card-bg:#161616;--mid:#1e1e1e;
+  --grey:#6b6b6b;--grey-l:#9a9a9a;
+  --border:rgba(255,255,255,0.08);--border-s:rgba(255,255,255,0.22);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;font-family:'Inter',system-ui,sans-serif;background:var(--black);color:var(--white);font-size:16px;line-height:1.6;}
+
+/* ── SPLASH ── */
+#splash{position:fixed;inset:0;background:var(--black);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;gap:22px;transition:opacity .6s ease;}
+#splash.hidden{opacity:0;pointer-events:none;}
+.splash-logo img{height:80px;border-radius:0;object-fit:contain;}
+.splash-badge{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(1.8rem,4.5vw,2.9rem);text-align:center;line-height:1.05;letter-spacing:0.01em;text-transform:uppercase;max-width:520px;}
+.splash-badge .w{color:var(--white);}
+.splash-badge .g{color:var(--cyan);text-shadow:0 0 28px rgba(0,180,216,0.5);}
+.splash-unit{font-size:0.78rem;color:var(--grey);letter-spacing:0.1em;text-transform:uppercase;text-align:center;}
+.splash-bar-wrap{width:240px;height:2px;background:#1e1e1e;border-radius:2px;overflow:hidden;}
+@keyframes loadbar{to{width:100%;}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── APP SHELL ── */
+#app{display:none;height:100vh;flex-direction:column;}
+#app.active{display:flex;}
+
+/* ── TOPBAR ── */
+.topbar{height:68px;background:#000;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 20px;gap:14px;flex-shrink:0;}
+.topbar-logo img{height:50px;object-fit:contain;}
+.topbar-divider{width:1px;height:26px;background:var(--border);}
+.topbar-title{font-family:'Bricolage Grotesque',sans-serif;font-size:0.82rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#484848;}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:10px;}
+.prog-wrap{width:100px;height:3px;background:#1e1e1e;border-radius:2px;overflow:hidden;}
+.prog-pct{font-size:0.72rem;color:#484848;font-weight:500;}
+
+/* ── LAYOUT ── */
+.main-layout{display:flex;flex:1;overflow:hidden;}
+
+/* ── SIDEBAR ── */
+.sidebar{width:268px;background:var(--charcoal);border-right:1px solid var(--border);overflow-y:auto;flex-shrink:0;padding:12px 0 32px;}
+.sidebar::-webkit-scrollbar{width:3px;}.sidebar::-webkit-scrollbar-thumb{background:#222;border-radius:2px;}
+.sb-lbl{font-family:'Bricolage Grotesque',sans-serif;font-size:0.65rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--cyan);padding:14px 14px 4px;opacity:0.65;}
+.nav-item{display:flex;align-items:center;gap:9px;padding:8px 14px;cursor:pointer;border-left:3px solid transparent;font-size:0.8rem;color:#484850;transition:all .15s;}
+.nav-item:hover{background:rgba(0,180,216,0.04);color:#aaa;}
+.nav-num{width:18px;height:18px;border-radius:50%;background:#1c1c1c;display:flex;align-items:center;justify-content:center;font-size:0.58rem;font-weight:700;flex-shrink:0;color:#666;}
+.nav-label{flex:1;line-height:1.25;}
+
+/* ── CONTENT ── */
+.content-area{flex:1;overflow-y:auto;padding:34px 42px;}
+.content-inner{max-width:860px;margin:0 auto;}
+.content-area::-webkit-scrollbar{width:4px;}.content-area::-webkit-scrollbar-thumb{background:#1e1e1e;border-radius:2px;}
+.page{display:none;animation:fadeIn .3s ease;}.page.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── TYPOGRAPHY ── */
+.eyebrow{font-family:'Bricolage Grotesque',sans-serif;font-size:0.68rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#444;margin-bottom:7px;}
+h1.ptitle{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(2rem,3.8vw,3rem);font-weight:800;line-height:1.05;margin-bottom:10px;color:var(--white);text-transform:uppercase;letter-spacing:0.01em;}
+.intro{font-size:0.93rem;color:#8888a0;max-width:630px;margin-bottom:26px;border-left:3px solid rgba(0,180,216,0.35);padding-left:14px;line-height:1.8;}
+.sh{font-family:'Bricolage Grotesque',sans-serif;font-size:0.88rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--cyan);margin:28px 0 10px;display:flex;align-items:center;gap:9px;}
+.sh::after{content:'';flex:1;height:1px;background:rgba(0,180,216,0.12);}
+p{margin-bottom:11px;color:#b8b8b8;line-height:1.78;}
+p strong{color:var(--white);}
+p em{color:#aaa;font-style:italic;}
+
+/* ── CARD GRID ── */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:16px 0;}
+.ic{background:var(--card-bg);border:1px solid var(--border);border-radius:8px;padding:16px;transition:transform .2s,border-color .2s;}
+.ic:hover{transform:translateY(-2px);border-color:rgba(0,180,216,0.38);}
+.ic-icon{font-size:1.7rem;margin-bottom:7px;}
+.ic-title{font-family:'Bricolage Grotesque',sans-serif;font-size:0.85rem;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:4px;color:var(--white);}
+.ic-body{font-size:0.78rem;color:#555;line-height:1.65;}
+
+/* ── GREY BLOCKS ── */
+.grey-block{background:#161616;border-radius:4px;padding:14px 18px;font-size:0.88rem;color:#c8c8c8;line-height:1.78;margin:8px 0;}
+.grey-block strong{color:#fff;}
+.grey-block ul{padding-left:18px;}.grey-block li{margin-bottom:4px;}
+.grey-block-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:14px 0;}
+.gbi{background:#161616;border-radius:4px;padding:14px 18px;font-size:0.86rem;color:#b8b8b8;line-height:1.65;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:500;min-height:60px;transition:background .18s;}
+.gbi:hover{background:#1e1e1e;}
+.gbi.tall{min-height:84px;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;justify-content:center;}
+.gbi strong{color:#fff;display:block;font-size:0.82rem;margin-bottom:3px;}
+
+/* ── HIGHLIGHT BLOCKS ── */
+.hb{border-radius:8px;padding:16px 20px;margin:14px 0;}
+.hb.neutral{background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.08);}
+.hb.light{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.18);}
+.hb.dark{background:rgba(0,0,0,0.4);border:1px solid rgba(255,255,255,0.08);}
+.hb.cyan{background:rgba(0,180,216,0.05);border:1px solid rgba(0,180,216,0.22);}
+.hb-t{font-size:0.7rem;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:#444;margin-bottom:7px;}
+.hb.light .hb-t{color:#888;}
+.hb.cyan .hb-t{color:rgba(0,180,216,0.7);}
+
+/* ── ACCORDION ── */
+.acc{margin:12px 0;}
+.acc-item{border:1px solid var(--border);border-radius:6px;margin-bottom:6px;overflow:hidden;}
+.acc-h{padding:11px 14px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;background:var(--card-bg);font-size:0.85rem;font-weight:600;color:var(--white);transition:background .18s;}
+.acc-h:hover{background:#1a1a1a;}
+.acc-h.open{background:rgba(0,180,216,0.05);color:var(--cyan);}
+.acc-arr{transition:transform .28s;font-size:0.6rem;color:#444;}
+.acc-h.open .acc-arr{transform:rotate(180deg);color:var(--cyan);}
+.acc-b{display:none;padding:13px 15px;background:rgba(255,255,255,0.01);font-size:0.83rem;color:#909098;line-height:1.78;}
+.acc-b.open{display:block;}
+.acc-b ul{padding-left:16px;color:#777;line-height:1.9;}
+.acc-b strong{color:#ccc;}
+
+/* ── TABLE ── */
+.styled-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:0.8rem;}
+.styled-table th{background:rgba(0,180,216,0.06);color:var(--cyan);padding:10px 12px;text-align:left;font-family:'Bricolage Grotesque',sans-serif;font-size:0.68rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;border-bottom:1px solid rgba(0,180,216,0.18);}
+.styled-table td{padding:9px 12px;color:#999;border-bottom:1px solid rgba(255,255,255,0.04);vertical-align:top;}
+.styled-table tr:hover td{background:rgba(255,255,255,0.015);}
+.styled-table td strong{color:#ccc;}
+
+/* ── STEPS ── */
+.steps{display:flex;flex-direction:column;margin:16px 0;}
+.step-item{display:flex;gap:16px;padding-bottom:22px;}
+.step-item:last-child{padding-bottom:0;}
+.step-left{display:flex;flex-direction:column;align-items:center;}
+.step-dot{width:32px;height:32px;border-radius:50%;background:var(--cyan);color:#000;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.78rem;flex-shrink:0;font-family:'Bricolage Grotesque',sans-serif;box-shadow:0 0 12px rgba(0,180,216,0.35);}
+.step-line{flex:1;width:1px;background:rgba(0,180,216,0.12);margin:6px auto 0;}
+.step-content{padding-top:5px;}
+.step-title{font-family:'Bricolage Grotesque',sans-serif;font-size:0.9rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--cyan);margin-bottom:5px;}
+.step-body{font-size:0.82rem;color:#666;line-height:1.7;}
+
+/* ── TIMELINE ── */
+.timeline{margin:16px 0;}
+.tl-item{display:flex;gap:16px;padding-bottom:20px;}
+.tl-item:last-child{padding-bottom:0;}
+.tl-left{display:flex;flex-direction:column;align-items:center;width:72px;flex-shrink:0;}
+.tl-year{font-family:'Bricolage Grotesque',sans-serif;font-size:0.7rem;font-weight:700;color:var(--cyan);text-align:center;line-height:1.2;}
+.tl-line{flex:1;width:1px;background:rgba(0,180,216,0.15);margin:5px auto 0;}
+.tl-content{padding-top:2px;}
+.tl-title{font-size:0.86rem;font-weight:600;color:#bbb;margin-bottom:4px;}
+.tl-body{font-size:0.79rem;color:#606060;line-height:1.7;}
+
+/* ── PILLS ── */
+.pill-wrap{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0;}
+.pill{background:#161616;border:1px solid rgba(255,255,255,0.08);border-radius:100px;padding:5px 13px;font-size:0.75rem;color:#888;font-weight:500;}
+.pill.bright{background:rgba(0,180,216,0.06);color:var(--cyan);border-color:rgba(0,180,216,0.3);}
+
+/* ── BLOCKQUOTE ── */
+.blockquote{border-left:3px solid #2a2a2a;padding:12px 18px;margin:16px 0;background:#141414;border-radius:0 6px 6px 0;}
+.blockquote p{color:#888;font-style:italic;font-size:0.88rem;margin-bottom:6px;}
+.blockquote cite{font-size:0.75rem;color:#555;font-style:normal;}
+
+/* ── STAT BLOCKS ── */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:16px 0;}
+.stat-card{background:var(--card-bg);border:1px solid var(--border);border-radius:8px;padding:18px 14px;text-align:center;}
+.stat-num{font-family:'Bricolage Grotesque',sans-serif;font-size:1.9rem;font-weight:800;color:var(--cyan);line-height:1;text-shadow:0 0 18px rgba(0,180,216,0.3);}
+.stat-label{font-size:0.72rem;color:#555;margin-top:5px;line-height:1.4;}
+
+/* ── FUNNEL ── */
+.funnel{margin:16px 0;display:flex;flex-direction:column;gap:6px;}
+.funnel-row{border-radius:4px;padding:12px 18px;display:flex;align-items:center;gap:14px;transition:opacity .2s;}
+.funnel-row:hover{opacity:0.85;}
+.funnel-label{font-family:'Bricolage Grotesque',sans-serif;font-size:0.82rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;white-space:nowrap;}
+.funnel-desc{font-size:0.78rem;line-height:1.55;}
+
+/* ── PAGE FOOTER BUTTONS ── */
+.pf{display:flex;justify-content:space-between;align-items:center;margin-top:36px;padding-top:20px;border-top:1px solid var(--border);}
+.btn-prev{background:transparent;color:#555;border:1px solid rgba(255,255,255,0.1);border-radius:4px;padding:10px 20px;font-size:0.82rem;letter-spacing:0.04em;text-transform:uppercase;cursor:pointer;transition:.15s;}
+.btn-prev:hover{color:#aaa;border-color:rgba(255,255,255,0.25);}
+
+/* ── ENROL BANNER ── */
+.enrol-banner{background:#fff;color:#000;border-radius:8px;padding:24px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px;margin:20px 0;flex-wrap:wrap;}
+.enrol-banner h3{font-family:'Bricolage Grotesque',sans-serif;font-size:1.05rem;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;}
+.enrol-banner p{font-size:0.8rem;color:#555;margin-top:3px;}
+.enrol-btn{background:#000;color:#fff;border:none;border-radius:4px;padding:11px 26px;font-weight:700;font-size:0.8rem;letter-spacing:0.07em;text-transform:uppercase;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-block;transition:.15s;}
+.enrol-btn:hover{background:#1a1a1a;}
+
+/* ── COMPLETE CARD ── */
+.complete-card{text-align:center;padding:48px 20px;}
+.complete-icon{font-size:3rem;margin-bottom:14px;}
+.complete-card h2{font-family:'Bricolage Grotesque',sans-serif;font-size:2rem;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:10px;}
+.complete-card p{font-size:0.92rem;color:#777;max-width:400px;margin:0 auto 24px;}
+
+/* ── CYAN ACCENTS ── */
+.splash-bar{height:100%;background:linear-gradient(90deg,var(--cyan-deep),var(--cyan));width:0%;animation:loadbar 2s ease forwards;}
+.splash-btn{padding:12px 52px;background:var(--cyan);color:#000;font-family:'Inter',sans-serif;font-weight:700;font-size:0.95rem;letter-spacing:0.08em;text-transform:uppercase;border:none;border-radius:4px;cursor:pointer;opacity:0;animation:fadeUp .5s 2.1s ease forwards;margin-top:6px;box-shadow:0 0 24px rgba(0,180,216,0.35);}
+.splash-btn:hover{background:var(--cyan-dark);}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--cyan-deep),var(--cyan));transition:width .5s;}
+.nav-item.active{border-left-color:var(--cyan);background:rgba(0,180,216,0.05);color:#d8d8d8;}
+.nav-item.active .nav-num{background:var(--cyan);color:#000;}
+h1.ptitle span{color:var(--cyan);}
+.btn-next{background:var(--cyan);color:#000;border:none;border-radius:4px;padding:10px 28px;font-weight:700;font-size:0.82rem;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;transition:.15s;box-shadow:0 0 14px rgba(0,180,216,0.2);}
+.btn-next:hover{background:var(--cyan-dark);}
+
+/* ── DONE STATE ── */
+.nav-item.done{color:var(--success);background:rgba(61,186,111,0.06);border-left-color:var(--success)!important;}
+.nav-item.done .nav-num{background:var(--success);color:#fff;}
+.nav-item.done .nav-label{color:#5dd696;}
+
+/* ── QUIZ ── */
+.quiz-wrap{background:var(--card-bg);border:1px solid rgba(0,180,216,0.2);border-radius:10px;padding:24px;margin:18px 0;}
+.quiz-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.quiz-title{font-family:'Bricolage Grotesque',sans-serif;font-size:0.88rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--cyan);}
+.quiz-ctr{font-size:0.7rem;color:var(--grey);background:#1e1e1e;padding:3px 10px;border-radius:20px;}
+.quiz-prog{height:3px;background:#1c1c1c;border-radius:2px;margin-bottom:16px;overflow:hidden;}
+.quiz-prog-fill{height:100%;background:linear-gradient(90deg,var(--cyan-deep),var(--cyan));transition:width .4s ease;border-radius:2px;}
+.quiz-q{font-size:0.9rem;color:var(--white);margin-bottom:14px;line-height:1.65;font-weight:500;}
+.quiz-opts{display:flex;flex-direction:column;gap:8px;}
+.quiz-opt{padding:11px 14px;background:#1a1a1a;border:1px solid transparent;border-radius:4px;cursor:pointer;font-size:0.84rem;color:#aaa;transition:all .18s;text-align:left;display:flex;align-items:center;gap:11px;}
+.quiz-opt:hover:not(.qd){border-color:rgba(0,180,216,0.38);color:var(--white);}
+.quiz-opt.sel{border-color:var(--cyan);color:var(--cyan);background:rgba(0,180,216,0.06);}
+.quiz-opt.qc{background:rgba(61,186,111,0.12);border-color:var(--success);color:var(--success);}
+.quiz-opt.qw{background:rgba(224,82,82,0.12);border-color:#e05252;color:#e05252;}
+.quiz-opt.qd{pointer-events:none;cursor:default;}
+.quiz-radio{width:16px;height:16px;border-radius:50%;border:2px solid #444;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .18s;}
+.quiz-opt.sel .quiz-radio{border-color:var(--cyan);}
+.quiz-opt.sel .quiz-radio::after{content:'';width:7px;height:7px;border-radius:50%;background:var(--cyan);display:block;}
+.quiz-opt.qc .quiz-radio{border-color:var(--success);}
+.quiz-opt.qc .quiz-radio::after{content:'';width:7px;height:7px;border-radius:50%;background:var(--success);display:block;}
+.quiz-opt.qw .quiz-radio{border-color:#e05252;}
+.quiz-opt.qw .quiz-radio::after{content:'';width:7px;height:7px;border-radius:50%;background:#e05252;display:block;}
+.quiz-fb{margin-top:12px;padding:11px 14px;border-radius:6px;font-size:0.84rem;display:none;line-height:1.6;}
+.quiz-fb.show{display:block;}
+.quiz-fb.ok{background:rgba(61,186,111,0.08);border:1px solid rgba(61,186,111,0.26);color:#7ed6a8;}
+.quiz-fb.no{background:rgba(224,82,82,0.08);border:1px solid rgba(224,82,82,0.26);color:#f09090;}
+.quiz-nav{margin-top:16px;display:flex;justify-content:space-between;align-items:center;}
+.score-box{text-align:center;padding:28px;background:rgba(0,180,216,0.04);border:1px solid rgba(0,180,216,0.2);border-radius:10px;margin-top:16px;display:none;}
+.score-box.show{display:block;}
+.score-num{font-family:'Bricolage Grotesque',sans-serif;font-size:3.2rem;font-weight:800;color:var(--cyan);text-shadow:0 0 22px rgba(0,180,216,0.35);}
+.score-lbl{color:var(--grey);font-size:0.8rem;margin-top:2px;}
+.score-msg{font-size:0.86rem;color:#777;margin-top:12px;}
+
+/* ── TOAST ── */
+#toast{position:fixed;bottom:26px;right:26px;background:#161616;border:1px solid rgba(0,180,216,0.3);border-radius:6px;padding:10px 18px;font-size:0.82rem;color:var(--cyan);z-index:9999;transform:translateY(60px);opacity:0;transition:all .3s ease;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,0.6);}
+#toast.show{transform:translateY(0);opacity:1;}
+
+@media(max-width:700px){
+  .content-area{padding:22px 18px;}
+  .sidebar{display:none;}
+  .grey-block-grid,.card-grid{grid-template-columns:1fr 1fr;}
+  h1.ptitle{font-size:clamp(1.6rem,7vw,2.4rem);}
+  .enrol-banner{flex-direction:column;gap:14px;}
+  .stat-grid{grid-template-columns:1fr 1fr;}
+  #toast{bottom:16px;right:16px;left:16px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ─── SPLASH ─── -->
+<div id="splash">
+  <div class="splash-logo">
+    <img src="https://images.squarespace-cdn.com/content/v1/67ac397ef0c860737d92e428/820e366a-9fe4-4b0c-a883-c22597876445/CTDI+white+on+black+logo.jpg?format=1500w" alt="CTDI Logo">
+  </div>
+  <div class="splash-badge">
+    <div class="w">Digital Marketing</div>
+    <div class="g">(Adv. Dip. Digital Marketing)</div>
+  </div>
+  <div class="splash-unit">Canterbury Training &amp; Development Institute</div>
+  <div class="splash-bar-wrap"><div class="splash-bar"></div></div>
+  <button class="splash-btn" onclick="startApp()">Enter Preview &rarr;</button>
+</div>
+
+<!-- ─── APP ─── -->
+<div id="app">
+
+  <div class="topbar">
+    <div class="topbar-logo">
+      <img src="https://images.squarespace-cdn.com/content/v1/67ac397ef0c860737d92e428/820e366a-9fe4-4b0c-a883-c22597876445/CTDI+white+on+black+logo.jpg?format=1500w" alt="CTDI">
+    </div>
+    <div class="topbar-divider"></div>
+    <div class="topbar-title">Digital Marketing — Advanced Diploma</div>
+    <div class="topbar-right">
+      <div class="prog-wrap"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+      <div class="prog-pct" id="progPct">0%</div>
+    </div>
+  </div>
+
+  <div class="main-layout">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="sb-lbl">Overview</div>
+      <div class="nav-item active" onclick="goTo(0)" id="nav-0"><div class="nav-num">&#8962;</div><div class="nav-label">Welcome &amp; Contents</div></div>
+
+      <div class="sb-lbl">Topic 01 — What Is Digital Marketing?</div>
+      <div class="nav-item" onclick="goTo(1)" id="nav-1"><div class="nav-num">1</div><div class="nav-label">The Digital Shift</div></div>
+      <div class="nav-item" onclick="goTo(2)" id="nav-2"><div class="nav-num">2</div><div class="nav-label">The Digital Marketing Mix</div></div>
+
+      <div class="sb-lbl">Topic 02 — Understanding Your Audience</div>
+      <div class="nav-item" onclick="goTo(3)" id="nav-3"><div class="nav-num">3</div><div class="nav-label">Personas &amp; Segmentation</div></div>
+      <div class="nav-item" onclick="goTo(4)" id="nav-4"><div class="nav-num">4</div><div class="nav-label">The Buyer Journey</div></div>
+
+      <div class="sb-lbl">Topic 03 — Content &amp; Storytelling</div>
+      <div class="nav-item" onclick="goTo(5)" id="nav-5"><div class="nav-num">5</div><div class="nav-label">Content Strategy</div></div>
+      <div class="nav-item" onclick="goTo(6)" id="nav-6"><div class="nav-num">6</div><div class="nav-label">Brand Storytelling</div></div>
+
+      <div class="sb-lbl">Topic 04 — Search &amp; Discoverability</div>
+      <div class="nav-item" onclick="goTo(7)" id="nav-7"><div class="nav-num">7</div><div class="nav-label">How Search Works</div></div>
+      <div class="nav-item" onclick="goTo(8)" id="nav-8"><div class="nav-num">8</div><div class="nav-label">SEO Fundamentals</div></div>
+
+      <div class="sb-lbl">Topic 05 — Paid Media &amp; Advertising</div>
+      <div class="nav-item" onclick="goTo(9)" id="nav-9"><div class="nav-num">9</div><div class="nav-label">How Digital Ads Work</div></div>
+      <div class="nav-item" onclick="goTo(10)" id="nav-10"><div class="nav-num">10</div><div class="nav-label">Targeting &amp; Performance</div></div>
+
+      <div class="sb-lbl">Topic 06 — Social Media &amp; Community</div>
+      <div class="nav-item" onclick="goTo(11)" id="nav-11"><div class="nav-num">11</div><div class="nav-label">Platform Ecosystems</div></div>
+      <div class="nav-item" onclick="goTo(12)" id="nav-12"><div class="nav-num">12</div><div class="nav-label">Algorithms &amp; Community</div></div>
+
+      <div class="sb-lbl">Topic 07 — Analytics &amp; Measurement</div>
+      <div class="nav-item" onclick="goTo(13)" id="nav-13"><div class="nav-num">13</div><div class="nav-label">Metrics That Matter</div></div>
+      <div class="nav-item" onclick="goTo(14)" id="nav-14"><div class="nav-num">14</div><div class="nav-label">Attribution &amp; Reporting</div></div>
+
+      <div class="sb-lbl">Knowledge Check</div>
+      <div class="nav-item" onclick="goTo(15)" id="nav-15"><div class="nav-num">&#9998;</div><div class="nav-label">Quiz — Test Your Knowledge</div></div>
+      <div class="nav-item" onclick="goTo(16)" id="nav-16"><div class="nav-num">&#9654;</div><div class="nav-label">Next Steps</div></div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content-area">
+      <div class="content-inner">
+
+<!-- ══════════════════════════════
+     PAGE 0: WELCOME
+══════════════════════════════ -->
+<div class="page active" id="page-0">
+  <div class="eyebrow">Canterbury Training &amp; Development Institute</div>
+  <h1 class="ptitle">Digital<br><span>Marketing</span></h1>
+  <div class="intro">A free content preview exploring the theory, strategy, and practice of digital marketing — from audience psychology and content strategy to search, paid media, social platforms, and analytics. No prior experience required.</div>
+
+  <div class="hb cyan">
+    <div class="hb-t">About This Preview</div>
+    <p style="font-size:0.92rem;color:#ccc;margin:0;line-height:1.85;">This is a standalone exploration of digital marketing concepts — not a summary of the qualification. Each topic is designed to build genuine understanding of how digital marketing actually works, why it works that way, and how professionals think about it strategically.</p>
+  </div>
+
+  <div class="sh">What You'll Explore</div>
+  <div class="card-grid">
+    <div class="ic"><div class="ic-icon">📡</div><div class="ic-title">The Digital Shift</div><div class="ic-body">How the internet rewired the relationship between brands and audiences — and why digital marketing is fundamentally different from what came before.</div></div>
+    <div class="ic"><div class="ic-icon">🎯</div><div class="ic-title">Audience Strategy</div><div class="ic-body">Personas, segmentation, and the buyer journey — understanding who you're talking to and where they are in their decision process.</div></div>
+    <div class="ic"><div class="ic-icon">✍️</div><div class="ic-title">Content &amp; Story</div><div class="ic-body">Why content is the engine of digital marketing — and how storytelling separates memorable brands from forgettable ones.</div></div>
+    <div class="ic"><div class="ic-icon">🔍</div><div class="ic-title">Search &amp; SEO</div><div class="ic-body">How search engines work, what they reward, and how to build discoverability that compounds over time.</div></div>
+    <div class="ic"><div class="ic-icon">💰</div><div class="ic-title">Paid Media</div><div class="ic-body">How digital advertising auctions work, how targeting has transformed reach, and how to think about return on ad spend.</div></div>
+    <div class="ic"><div class="ic-icon">📊</div><div class="ic-title">Analytics</div><div class="ic-body">The metrics that actually matter, attribution models, and how data-driven marketers make decisions without drowning in numbers.</div></div>
+  </div>
+
+  <div class="sh">Who Is This For?</div>
+  <div class="card-grid">
+    <div class="ic"><div class="ic-icon">🌱</div><div class="ic-title">Beginners</div><div class="ic-body">No background needed. This preview builds concepts from the ground up with plain language and real examples.</div></div>
+    <div class="ic"><div class="ic-icon">💼</div><div class="ic-title">Business Owners</div><div class="ic-body">Understanding how digital marketing works — even without executing it yourself — makes you a better buyer and strategist.</div></div>
+    <div class="ic"><div class="ic-icon">🔄</div><div class="ic-title">Career Changers</div><div class="ic-body">Marketing touches every industry. This gives you the conceptual foundation before committing to formal study.</div></div>
+    <div class="ic"><div class="ic-icon">📣</div><div class="ic-title">Practitioners</div><div class="ic-body">If you're already in marketing, use this to stress-test gaps and see familiar concepts from a fresh angle.</div></div>
+  </div>
+
+  <div class="pf"><div></div><button class="btn-next" onclick="goTo(1)">Begin Topic 1 &rarr;</button></div>
+</div>
+
+<!-- ══════════════════════════════
+     PAGE 1: THE DIGITAL SHIFT
+══════════════════════════════ -->
+<div class="page" id="page-1">
+  <div class="eyebrow">Topic 01 — What Is Digital Marketing?</div>
+  <h1 class="ptitle">1.1 The<br><span>Digital Shift</span></h1>
+  <div class="intro">Digital marketing is not just traditional marketing moved online. The internet didn't simply create new channels — it fundamentally changed the power dynamic between brands and audiences, the economics of reach, and the feedback loops that shape strategy.</div>
+
+  <div class="sh">What Changed — And Why It Matters</div>
+  <p>For most of the 20th century, marketing operated on a broadcast model. Brands had access to mass audiences through television, radio, and print — audiences that largely had to receive messages passively. <strong>The brand controlled the channel, the message, and the timing.</strong> Feedback was slow, indirect, and expensive to gather.</p>
+  <p>The internet inverted this relationship. Audiences gained the ability to search, compare, review, ignore, and share. Attention became a scarce resource that brands had to earn rather than simply purchase. <strong>The audience gained power — and digital marketing is the discipline of navigating that reality.</strong></p>
+
+  <div class="sh">Key Shifts in the Marketing Landscape</div>
+  <div class="card-grid">
+    <div class="ic"><div class="ic-icon">📢</div><div class="ic-title">Broadcast → Conversation</div><div class="ic-body">Audiences can now respond, critique, share, and ignore. Marketing became a two-way relationship rather than a one-way transmission.</div></div>
+    <div class="ic"><div class="ic-icon">💸</div><div class="ic-title">Mass Reach → Precision</div><div class="ic-body">Instead of buying all viewers of a TV programme, digital advertising allows reaching specific people based on behaviour, interests, demographics, and intent.</div></div>
+    <div class="ic"><div class="ic-icon">⏳</div><div class="ic-title">Slow Feedback → Real-Time</div><div class="ic-body">Campaign performance is now visible in real time. Marketers can optimise mid-campaign rather than waiting weeks for results.</div></div>
+    <div class="ic"><div class="ic-icon">🌐</div><div class="ic-title">Local → Global</div><div class="ic-body">A well-crafted piece of content can reach a global audience at near-zero marginal cost. Geography is no longer a barrier to reach.</div></div>
+    <div class="ic"><div class="ic-icon">📰</div><div class="ic-title">Gatekeepers → Open</div><div class="ic-body">Publishing no longer requires newspaper editors or TV producers. Any brand can produce and distribute content directly to its audience.</div></div>
+    <div class="ic"><div class="ic-icon">💡</div><div class="ic-title">Intuition → Data</div><div class="ic-body">Every digital interaction generates data. Marketing decisions increasingly rest on measurable evidence rather than creative instinct alone.</div></div>
+  </div>
+
+  <div class="sh">A Brief History of Digital Marketing</div>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-left"><div class="tl-year">1994</div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-title">The First Banner Ad</div><div class="tl-body">AT&amp;T runs the first clickable web banner ad on HotWired.com. It achieves a 44% click-through rate — a number that would be extraordinary today (industry average is now ~0.1%). The age of digital advertising begins.</div></div></div>
+    <div class="tl-item"><div class="tl-left"><div class="tl-year">1998</div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-title">Google &amp; Search</div><div class="tl-body">Google launches, fundamentally changing how people find information. Search engine optimisation becomes a discipline within years. Brands begin competing for organic visibility, not just ad placements.</div></div></div>
+    <div class="tl-item"><div class="tl-left"><div class="tl-year">2000s</div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-title">Social Networks &amp; Email Marketing</div><div class="tl-body">MySpace, then Facebook emerge as social platforms. Email marketing becomes mainstream. The concept of "content marketing" begins taking shape as brands start building audiences through information and entertainment, not just advertising.</div></div></div>
+    <div class="tl-item"><div class="tl-left"><div class="tl-year">2007–10</div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-title">The Mobile Revolution</div><div class="tl-body">The iPhone launches in 2007. Within three years, smartphones have changed how, when, and where people access the internet. Mobile marketing, app-based experiences, and location-based advertising emerge as major disciplines.</div></div></div>
+    <div class="tl-item"><div class="tl-left"><div class="tl-year">2010s</div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-title">Data, Programmatic &amp; Influencers</div><div class="tl-body">Big data and programmatic advertising allow unprecedented targeting precision. Instagram, YouTube, and later TikTok create the influencer economy. Content marketing and inbound strategies become mainstream alternatives to interruptive advertising.</div></div></div>
+    <div class="tl-item"><div class="tl-left"><div class="tl-year">2020s</div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-title">AI, Privacy &amp; the Cookieless Future</div><div class="tl-body">AI transforms content creation, targeting, and personalisation. Privacy regulations and the deprecation of third-party cookies force a rethink of data strategy. First-party data and contextual targeting regain importance.</div></div></div>
+  </div>
+
+  <div class="pf"><button class="btn-prev" onclick="goTo(0)">&larr; Back</button><button class="btn-next" onclick="goTo(2)">Next: The Digital Marketing Mix &rarr;</button></div>
+</div>
+
+<!-- ══════════════════════════════
+     PAGE 2: DIGITAL MARKETING MIX
+══════════════════════════════ -->
+<div class="page" id="page-2">
+  <div class="eyebrow">Topic 01 — What Is Digital Marketing?</div>
+  <h1 class="ptitle">1.2 The Digital<br><span>Marketing Mix</span></h1>
+  <div class="intro">Digital marketing is not a single discipline — it is an ecosystem of interconnected channels, each with its own logic, audience behaviour, and role in the customer journey. Understanding the mix is the starting point for any strategic approach.</div>
+
+  <div class="sh">The Core Channels</div>
+  <table class="styled-table">
+    <thead><tr><th>Channel</th><th>What It Does</th><th>Best For</th><th>Cost Model</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Search (SEO)</strong></td><td>Earns organic visibility in search engine results</td><td>Capturing intent at the moment of search</td><td>Time/resource investment; no per-click cost</td></tr>
+      <tr><td><strong>Search Ads (SEM/PPC)</strong></td><td>Places paid listings in search results</td><td>Immediate traffic; high-intent audiences</td><td>Pay-per-click (CPC)</td></tr>
+      <tr><td><strong>Social Media (Organic)</strong></td><td>Builds audience and community through content</td><td>Brand awareness, engagement, loyalty</td><td>Time/resource; no direct media cost</td></tr>
+      <tr><td><strong>Social Ads</strong></td><td>Paid placement across social platforms</td><td>Audience targeting, retargeting, reach</td><td>CPM (per 1,000 impressions) or CPC</td></tr>
+      <tr><td><strong>Content Marketing</strong></td><td>Creates valuable content that attracts and retains audiences</td><td>Long-term organic growth; trust building</td><td>Production cost; time investment</td></tr>
+      <tr><td><strong>Email Marketing</strong></td><td>Direct communication to opted-in subscribers</td><td>Nurturing leads; retention; conversion</td><td>Low (platform + production)</td></tr>
+      <tr><td><strong>Influencer Marketing</strong></td><td>Leverages trusted voices to reach new audiences</td><td>Awareness; social proof; niche audiences</td><td>Fixed fee or performance-based</td></tr>
+      <tr><td><strong>Affiliate Marketing</strong></td><td>Partners promote your product for a commission</td><td>Performance-based growth; e-commerce</td><td>Commission on results (CPA)</td></tr>
+      <tr><td><strong>Display &amp; Programmatic</strong></td><td>Visual ads placed across the web via ad networks</td><td>Awareness; retargeting; reach at scale</td><td>CPM or CPC</td></tr>
+    </tbody>
+  </table>
+
+  <div class="sh">Owned, Earned, and Paid Media</div>
+  <div class="grey-block-grid">
+    <div class="gbi tall"><strong>Owned Media</strong>Channels the brand controls — website, blog, email list, app, social profiles. No ongoing media cost but require content investment to remain valuable.</div>
+    <div class="gbi tall"><strong>Earned Media</strong>Coverage and mentions the brand didn't pay for — press, reviews, shares, word-of-mouth. Highest credibility. Cannot be bought directly; must be earned through quality and relationship.</div>
+    <div class="gbi tall"><strong>Paid Media</strong>Advertising the brand pays for — search ads, social ads, display, influencer fees. Offers control, scale, and speed, but stops when budget stops.</div>
+  </div>
+
+  <div class="hb cyan">
+    <div class="hb-t">The Strategic Principle</div>
+    <p style="font-size:0.88rem;color:#ccc;margin:0;line-height:1.85;">Effective digital marketing is not about using every channel — it is about understanding which channels reach your specific audience at the right moment in their journey, and allocating resources accordingly. A small business with limited budget is often better served by excellence in two channels than mediocrity across six.</p>
+  </div>
+
+  <div class="sh">Common Misconceptions About Digital Channels</div>
+  <div class="acc">
+    <div class="acc-item"><div class="acc-h" onclick="toggleAcc(this)">"More channels = more results" <span class="acc-arr">&#9660;</span></div><div class="acc-b"><p>Channel proliferation is one of the most common traps in digital marketing. Each channel requires dedicated strategy, content, monitoring, and optimisation. Spreading resources too thin produces poor performance across the board. <strong>Strategic focus consistently outperforms tactical breadth.</strong></p></div></div>
+    <div class="acc-item"><div class="acc-h" onclick="toggleAcc(this)">"Organic social is free" <span class="acc-arr">&#9660;</span></div><div class="acc-b"><p>Social media platforms do not charge for posting — but producing quality content requires significant time, creative skill, and often production costs. The labour and resources invested in organic social are real costs. Additionally, organic reach on most platforms has declined sharply as they push brands toward paid promotion. "Free" is a misleading framing.</p></div></div>
+    <div class="acc-item"><div class="acc-h" onclick="toggleAcc(this)">"Digital marketing is just social media" <span class="acc-arr">&#9660;</span></div><div class="acc-b"><p>Social media is one component of digital marketing. For many businesses, channels like email, search, and content marketing deliver significantly more measurable return than social platforms — particularly for B2B organisations. Digital marketing encompasses the full ecosystem of digital touchpoints across the customer lifecycle.</p></div></div>
+  </div>
+
+  <div class="pf"><button class="btn-prev" onclick="goTo(1)">&larr; Back</button><button class="btn-next" onclick="goTo(3)">Next: Personas &amp; Segmentation &rarr;</button></div>
+</div>
+
+<!-- ══════════════════════════════
+     PAGE 3: PERSONAS & SEGMENTATION
+══════════════════════════════ -->
+<div class="page" id="page-3">
+  <div class="eyebrow">Topic 02 — Understanding Your Audience</div>
+  <h1 class="ptitle">2.1 Personas &amp;<br><span>Segmentation</span></h1>
+  <div class="intro">Every effective digital marketing strategy begins with a deep, honest understanding of the audience. Not a vague sense of who might buy — but a precise, evidence-based picture of specific people: what they want, fear, believe, and how they behave online.</div>
+
+  <div class="sh">What Is a Marketing Persona?</div>
+  <p>A marketing persona is a semi-fictional representation of your ideal customer, built from real data — research, analytics, customer interviews, and sales insights. A well-constructed persona goes beyond demographics to capture <strong>motivations, frustrations, goals, and behaviour patterns</strong>.</p>
+
+  <div class="hb light">
+    <div class="hb-t">Example Persona Sketch</div>
+    <p style="font-size:0.88rem;color:#ddd;margin:0 0 8px;line-height:1.85;"><strong>Priya, 34 — Marketing Coordinator, Melbourne</strong></p>
+    <p style="font-size:0.85rem;color:#aaa;margin:0;line-height:1.85;">Priya manages social media and email campaigns for a mid-sized retail brand. She's competent at execution but feels overwhelmed by the strategy side. She consumes content on LinkedIn during lunch and listens to marketing podcasts on her commute. Her biggest frustration is not being able to prove ROI to her manager. She's looking for tools and frameworks that make her look smarter in meetings — not more work to do.</p>
+  </div>
+
+  <div class="sh">Building a Persona: What to Research</div>
+  <div class="card-grid">
+    <div class="ic"><div class="ic-icon">👤</div><div class="ic-title">Demographics</div><div class="ic-body">Age, location, occupation, income level, education — the foundational layer. Necessary but not sufficient alone.</div></div>
+    <div class="ic"><div class="ic-icon">🧠</div><div class="ic-title">Psychographics</div><div class="ic-body">Values, attitudes, interests, personality traits. Why they make decisions — not just what decisions they make.</div></div>
+    <div class="ic"><div class="ic-icon">📱</div><div class="ic-title">Behaviour</div><div class="ic-body">Which platforms they use, when, and how. What content they engage with. How they search and compare options.</div></div>
+    <div class="ic"><div class="ic-icon">😤</div><div class="ic-title">Pain Points</div><div class="ic-body">The problems, frustrations, and fears that your product or service addresses. The emotional core of the purchase decision.</div></div>
+    <div class="ic"><div class="ic-icon">🎯</div><div class="ic-title">Goals</div><div class="ic-body">What they are trying to achieve — in their work, their life, their purchase. Frame your offer in terms of their goals.</div></div>
+    <div class="ic"><div class="ic-icon">🗣️</div><div class="ic-title">Language</div><div class="ic-body">The specific words and phrases your audience uses. Good marketing speaks the audience's language — not the brand's internal jargon.</div></div>
+  </div>
+
+  <div class="sh">Market Segmentation</div>
+  <p>Segmentation is the practice of dividing a broad audience into subgroups with shared characteristics — allowing more targeted, relevant messaging. Most digital platforms offer segmentation tools; the strategic question is <strong>which dimensions of segmentation matter most for your product</strong>.</p>
+  <div class="grey-block-grid">
+    <div class="gbi tall"><strong>Geographic</strong>Country, state, city, suburb — relevant when location affects needs or behaviour significantly</div>
+    <div class="gbi tall"><strong>Demographic</strong>Age, gender, income, occupation, family status — the most widely used but often the least insightful alone</div>
+    <div class="gbi tall"><strong>Psychographic</strong>Lifestyle, values, personality, interests — harder to measure but often more predictive of behaviour</div>
+    <div class="gbi tall"><strong>Behavioural</strong>Purchase history, browsing behaviour, engagement patterns, stage in buying cycle — the richest digital data source</div>
+  </div>
+
+  <div class="pf"><button class="btn-prev" onclick="goTo(2)">&larr; Back</button><button class="btn-next" onclick="goTo(4)">Next: The Buyer Journey &rarr;</button></div>
+</div>
+
+<!-- ══════════════════════════════
+     PAGE 4: BUYER JOURNEY
+══════════════════════════════ -->
+<div class="page" id="page-4">
+  <div class="eyebrow">Topic 02 — Understanding Your Audience</div>
+  <h1 class="ptitle">2.2 The<br><span>Buyer Journey</span></h1>
+  <div class="intro">Nobody wakes up ready to buy. Purchase decisions — even relatively small ones — follow a process that moves through distinct psychological stages. Digital marketing works when it meets people at the right stage, with the right message, through the right channel.</div>
+
+  <div class="sh">The Three-Stage Framework</div>
+  <div class="funnel">
+    <div class="funnel-row" style="background:rgba(0,180,216,0.12);border:1px solid rgba(0,180,216,0.25);">
+      <div class="funnel-label" style="color:var(--cyan);min-width:100px;">AWARENESS</div>
+      <div class="funnel-desc" style="color:#aaa;">The person realises they have a problem or need, but may not yet know solutions exist. They are searching for information, not products. Content that educates and informs performs best here — blog posts, social content, podcasts, how-to videos.</div>
+    </div>
+    <div class="funnel-row" style="background:rgba(0,150,199,0.08);border:1px solid rgba(0,150,199,0.2);">
+      <div class="funnel-label" style="color:var(--cyan-dark);min-width:100px;">CONSIDERATION</div>
+      <div class="funnel-desc" style="color:#aaa;">The person is now actively evaluating options. They are comparing features, reading reviews, watching demos. Content that demonstrates value and differentiates — case studies, comparison guides, webinars, email sequences — performs best here.</div>
+    </div>
+    <div class="funnel-row" style="background:rgba(0,119,168,0.08);border:1px solid rgba(0,119,168,0.2);">
+      <div class="funnel-label" style="color:var(--cyan-deep);min-width:100px;">DECISION</div>
+      <div class="funnel-desc" style="color:#aaa;">The person is ready to buy and choosing between specific options. Friction reduction, social proof, and clear calls to action matter most here. Retargeting ads, testimonials, free trials, and personalised offers are highly effective.</div>
+    </div>
+  </div>
+
+  <div class="sh">Beyond the Funnel: Retention &amp; Advocacy</div>
+  <p>The traditional funnel ends at purchase — but that framing leaves significant value on the table. <strong>Retaining an existing customer costs 5–7 times less than acquiring a new one.</strong> And a satisfied customer who advocates for your brand is one of the most effective marketing assets that exists.</p>
+  <div class="card-grid">
+    <div class="ic"><div class="ic-icon">🔁</div><div class="ic-title">Retention</div><div class="ic-body">Post-purchase email sequences, loyalty programs, and proactive customer service keep customers engaged and reduce churn.</div></div>
+    <div class="ic"><div class="ic-icon">⭐</div><div class="ic-title">Delight</div><div class="ic-body">Exceeding expectations creates emotional connection — the precondition for word-of-mouth and organic advocacy.</div></div>
+    <div class="ic"><div class="ic-icon">📣</div><div class="ic-title">Advocacy</div><div class="ic-body">Referral programs, user-generated content campaigns, and review generation turn happy customers into an active growth channel.</div></div>
+  </div>
+
+  <div class="sh">Search Intent — The Digital Buyer Journey in Practice</div>
+  <p>When someone types a query into Google, they reveal where they are in their journey. Understanding <strong>search intent</strong> — the underlying goal behind a query — is one of the most powerful tools in digital marketing.</p>
+  <table class="styled-table">
+    <thead><tr><th>Intent Type</th><th>What It Signals</th><th>Example Queries</th><th>Right Response</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Informational</strong></td><td>Learning, researching — early journey</td><td>"what is content marketing", "how does SEO work"</td><td>Educational content, blog posts, guides</td></tr>
+      <tr><td><strong>Navigational</strong></td><td>Looking for a specific brand or site</td><td>"CTDI digital marketing", "Canva login"</td><td>Strong brand presence; branded SEM</td></tr>
+      <tr><td><strong>Commercial</strong></td><td>Comparing options before buying</td><td>"best digital marketing courses australia", "Mailchimp vs HubSpot"</td><td>Comparison content; reviews; landing pages</td></tr>
+      <tr><td><strong>Transactional</strong></td><td>Ready to act — late journey</td><td>"enrol digital marketing course", "buy now"</td><td>Clear CTAs; frictionless checkout; retargeting</td></tr>
+    </tbody>
+  </table>
+
+  <div class="pf"><button class="btn-prev" onclick="goTo(3)">&larr; Back</button><button class="btn-next" onclick="goTo(5)">Next: Content Strategy &rarr;</button></div>
+</div>
+
+<!-- ══════════════════════════════
+     PAGE 5: CONTENT STRATEGY
+══════════════════════════════ -->
+<div class="page" id="page-5">
+  <div class="eyebrow">Topic 03 — Content &amp; Storytelling</div>
+  <h1 class="ptitle">3.1 Content<br><span>Strategy</span></h1>
+  <div class="intro">Content is not a feature of digital marketing — it is the medium through which almost all digital marketing is delivered. Every ad, every post, every email, every search result is content. Strategy is what separates content that compounds in value over time from content that disappears into the noise.</div>
+
+  <div class="sh">Why Content Strategy Matters</div>
+  <p>Most organisations produce content tactically — reacting to events, filling calendars, chasing trends. A content strategy asks the foundational questions first: <strong>Who are we creating for? What do we want them to think, feel, or do? What content can we create credibly and consistently? How does content support business goals?</strong></p>
+  <p>Without answers to these questions, content production becomes a resource drain with diffuse impact. With them, content becomes a compounding asset — SEO value accumulates, audience trust builds, and the brand develops a distinctive voice over time.</p>
+
+  <div class="sh">The Content Strategy Framework</div>
+  <div class="steps">
+    <div class="step-item"><div class="step-left"><div class="step-dot">1</div><div class="step-line"></div></div><div class="step-content"><div class="step-title">Define Goals &amp; Audience</div><div class="step-body">What business outcome is content supporting — awareness, lead generation, retention, authority? Who is the primary audience, and what do they actually need? Content that serves the audience and serves the business simultaneously is the sweet spot.</div></div></div>
+    <div class="step-item"><div class="step-left"><div class="step-dot">2</div><div class="step-line"></div></div><div class="step-content"><div class="step-title">Audit Existing Content</div><div class="step-body">Most organisations have more content than they think — and less that works than they'd hope. A content audit maps what exists, what performs, what gaps remain, and what should be retired, updated, or repurposed.</div></div></div>
+    <div class="step-item"><div class="step-left"><div class="step-dot">3</div><div class="step-line"></div></div><div class="step-content"><div class="step-title">Identify Content Pillars</div><div class="step-body">Content pillars are the core themes your brand owns — the topics you will consistently cover with depth and authority. They should sit at the intersection of your audience's interests and your brand's expertise.</div></div></div>
+    <div class="step-item"><div class="step-left"><div class="step-dot">4</div><div class="step-line"></div></div><div class="step-content"><div class="step-title">Plan Formats &amp; Channels</div><div class="step-body">Different content formats serve different purposes and audiences. Long-form articles build SEO and authority. Short social content builds awareness and engagement. Email builds direct relationships. Video builds trust and emotional connection.</div></div></div>
+    <div class="step-item"><div class="step-left"><div class="step-dot">5</div><div class="step-line"></div></div><div class="step-content"><div class="step-title">Create, Distribute &amp; Repurpose</div><div class="step-body">Production is only one part of the equation. Distribution — getting content in front of the right people — is equally important. And repurposing (turning a long article into social posts, a podcast episode, a video script) multiplies the return on each piece produced.</div></div></div>
+    <div class="step-item"><div class="step-left"><div class="step-dot">6</div><div class="step-line"></div></div><div class="step-content"><div class="step-title">Measure &amp; Iterate</div><div class="step-body">Track performance against defined goals — not just vanity metrics like impressions or follower count. Use data to understand what's working, double down on it, and cut what isn't. Strategy should evolve based on evidence.</div></div></div>
+  </div>
+
+  <div class="sh">Content Formats and Their Strengths</div>
+  <div class="grey-block-grid">
+    <div class="gbi tall"><strong>Long-Form Articles</strong>Build SEO authority, demonstrate expertise, support complex decision-making — high effort, long-term compound return</div>
+    <div class="gbi tall"><strong>Short-Form Social</strong>High reach potential, low cost, builds top-of-mind awareness — low shelf life, algorithm-dependent</div>
+    <div class="gbi tall"><strong>Email Newsletters</strong>Direct channel, high engagement, owned audience — requires consistent value delivery to maintain subscriber trust</div>
+    <div class="gbi tall"><strong>Case Studies</strong>Powerful conversion tool — demonstrates real outcomes. Requires client cooperation but delivers high credibility</div>
+    <div class="gbi tall"><strong>Infographics</strong>Highly shareable, makes complex data accessible — effective for link building and social sharing when done well</div>
+    <div class="gbi tall"><strong>Podcasts</strong>Deep engagement, loyalty-building medium — significant production investment, slow audience growth</div>
+  </div>
+
+  <div class="pf"><button class="btn-prev" onclick="goTo(4)">&larr; Back</button><button class="btn-next" onclick="goTo(6)">Next: Brand Storytelling &rarr;</button></div>
+</div>
+
+<!-- ══════════════════════════════
+     PAGE 6: BRAND STORYTELLING
+══════════════════════════════ -->
+<div class="page" id="page-6">
+  <div class="eyebrow">Topic 03 — Content &amp; Storytelling</div>
+  <h1 class="ptitle">3.2 Brand<br><span>Storytelling</span></h1>
+  <div class="intro">Facts tell, but stories sell. Not because audiences are irrational — but because stories are the format human brains use to process, retain, and share information. Brands that understand this build marketing that works far beyond the lifetime of any individual campaign.</div>
+
+  <div class="sh">Why Stories Work</div>
+  <p>When people encounter data, a specific region of the brain processes it analytically. When they hear a story, multiple brain regions activate — including those responsible for sensory experience, emotion, and memory. <strong>Stories are processed as lived experience, not information.</strong> This is why we remember the story but forget the statistic.</p>
+  <p>For marketing, this has a direct implication: a well-told customer success story will outperform a feature list in almost every situation — not because the features don't matter, but because the story makes the features meaningful by showing them in action.</p>
+
+  <div class="sh">The Structure of a Brand Story</div>
+  <div class="acc">
+    <div class="acc-item"><div class="acc-h" onclick="toggleAcc(this)">The Hero — It's Not the Brand <span class="acc-arr">&#9660;</span></div><div class="acc-b"><p>The most common mistake in brand storytelling is making the brand the hero. The brand is not the hero — the customer is. The brand is the guide, the tool, the enabler. Positioning your brand as the guide (like Yoda, not Luke Skywalker) is the approach that consistently resonates most deeply with audiences. Your customer's success is the story — your brand is how they achieved it.</p></div></div>
+    <div class="acc-item"><div class="acc-h" onclick="toggleAcc(this)">Conflict — The Heart of Every Story <span class="acc-arr">&#9660;</span></div><div class="acc-b"><p>Stories without conflict are not stories — they are summaries. Conflict is what creates tension, engagement, and the need for resolution. In marketing, conflict is the problem your customer faces — the frustration, the gap between where they are and where they want to be. <strong>Define the problem vividly before introducing the solution.</strong> If your audience doesn't feel the problem, they won't value the answer.</p></div></div>
+    <div class="acc-item"><div class="acc-h" onclick="toggleAcc(this)">Transformation — The Emotional Payoff <span class="acc-arr">&#9660;</span></div><div class="acc-b"><p>Great brand stories show transformation — the before and after, the change in the customer's situation or sense of self. The most powerful transformations are emotional, not just functional. A meal delivery service doesn't just solve the logistics of cooking — it can give a working parent an hour of peace in an otherwise chaotic week. That emotional truth is what drives connection and recall.</p></div></div>
+    <div class="acc-item"><div class="acc-h" onclick="toggleAcc(this)">Consistency — Voice, Tone, and Presence <span class="acc-arr">&#9660;</span></div><div class="acc-b"><p>Brand storytelling is not a campaign — it is an ongoing practice. The brands that build strong narrative equity are those that show up consistently, with a recognisable voice and point of view, across every touchpoint. Inconsistency fragments the story. A brand that sounds corporate on its website, casual on Instagram, and technical in its emails is not telling a story — it is producing noise.</p></div></div>
+  </div>
+
+  <div class="sh">Emotional vs Rational Messaging</div>
+  <p>Marketing research consistently shows that emotionally-led campaigns produce stronger long-term brand growth, while rational/promotional messaging drives better short-term activation. <strong>The best marketing strategy uses both</strong> — emotional brand-building that creates affinity and recall, combined with rational activation messaging that converts that affinity into action at the moment of decision.</p>
+
+  <div class="blockquote">
+    <p>People don't buy what you do — they buy why you do it. And what you do simply proves what you believe.</p>
+    <cite>— Simon Sinek, Start With Why</cite>
+  </div>
+
+  <div class="pf"><button class="btn-prev" onclick="goTo(5)">&larr; Back</button><button class="btn-next" onclick="goTo(7)">Next: How Search Works &rarr;</button></div>
+</div>
+
+<!-- ══════════════════════════════
+     PAGE 7: HOW SEARCH WORKS
+══════════════════════════════ -->
+<div class="page" id="page-7">
+  <div class="eyebrow">Topic 04 — Search &amp; Discoverability</div>
+  <h1 class="ptitle">4.1 How<br><span>Search Works</span></h1>
+  <div class="intro">Search engines are the most powerful demand-capture mechanism in digital marketing. When someone searches, they are announcing a need — and appearing in those results at the right moment can connect your brand with people actively looking for what you offer.</div>
+
+  <div class="sh">Inside a Search Engine</div>
+  <div class="steps">
+    <div class="step-item"><div class="step-left"><div class="step-dot">1</div><div class="step-line"></div></div><div class="step-content"><div class="step-title">Crawling</div><div class="step-body">Search engines use automated programs called "crawlers" or "spiders" to systematically browse the web, following links from page to page and discovering new content. If a page cannot be crawled — due to technical blocks, broken links, or no inbound links pointing to it — it effectively does not exist to the search engine.</div></div></div>
+    <div class="step-item"><div class="step-left"><div class="step-dot">2</div><div class="step-line"></div></div><div class="step-content"><div class="step-title">Indexing</div><div class="step-body">Crawled pages are analysed and stored in the search engine's index — a massive database of web content. The index is what's actually searched when a user submits a query. Not all crawled pages are indexed; search engines make quality judgements about what deserves inclusion.</div></div></div>
+    <div class="step-item"><div class="step-left"><div class="step-dot">3</div><div class="step-line"></div></div><div class="step-content"><div class="step-title">Ranking</div><div class="step-body">When a user searches, the search engine retrieves relevant indexed pages and ranks them by hundreds of signals. The goal is to surface the most relevant, trustworthy, and useful result for that specific query from that specific user. This ranking process happens in milliseconds.</div></div></div>
+    <div class="step-item"><div class="step-left"><div class="step-dot">4</div><div class="step-line"></div></div><div class="step-content"><div class="step-title">Serving Results</div><div class="step-body">The search results page (SERP) now contains far more than blue links — featured snippets, knowledge panels, image carousels, local results, and paid ads all compete for attention. Understanding how SERP features work is increasingly important for SEO strategy.</div></div></div>
+  </div>
+
+  <div class="sh">The Scale of Search</div>
+  <div class="stat-grid">
+    <div class="stat-card"><div class="stat-num">8.5B</div><div class="stat-label">Google searches conducted every day globally</div></div>
+    <div class="stat-card"><div class="stat-num">92%</div><div class="stat-label">Global search engine market share held by Google</div></div>
+    <div class="stat-card"><div class="stat-num">15%</div><div class="stat-label">Of daily searches have never been seen before by Google</div></div>
+    <div class="stat-card"><div class="stat-num">#1</div><div class="stat-label">Position captures ~27% of all clicks for most queries</div></div>
+  </div>
+
+  <div class="sh">What Search Engines Reward</div>
+  <div class="grey-block">
+    Google has described its core ranking goal as serving content that demonstrates <strong>Experience, Expertise, Authoritativeness, and Trustworthiness</strong> — known as E-E-A-T. This framework guides the entire logic of modern SEO:<br><br>
+    <strong>Experience:</strong> Does the content demonstrate first-hand experience with the topic? (A travel guide written by someone who has been there vs. someone who hasn't)<br><br>
+    <strong>Expertise:</strong> Is the content produced by someone with genuine knowledge and skill in the subject area?<br><br>
+    <strong>Authoritativeness:</strong> Is the source — site, author, or brand — recognised as an authority in its field? (Evidenced by links, mentions, citations from other credible sources)<br><br>
+    <strong>Trustworthiness:</strong> Is the site secure, transparent about authorship, accurate, and honest? Trust is the foundation on which all other signals rest.
+  </div>
+
+  <div class="pf"><button class="btn-prev" onclick="goTo(6)">&larr; Back</button><button class="btn-next" onclick="goTo(8)">Next: SEO Fundamentals &rarr;</button></div>
+</div>
+
+<!-- ══════════════════════════════
+     PAGE 8: SEO FUNDAMENTALS
+══════════════════════════════ -->
+<div class="page" id="page-8">
+  <div class="eyebrow">Topic 04 — Search &amp; Discoverability</div>
+  <h1 class="ptitle">4.2 SEO<br><span>Fundamentals</span></h1>
+  <div class="intro">Search Engine Optimisation is the practice of improving a website's visibility in organic (non-paid) search results. Unlike paid advertising, which stops the moment budget stops, well-executed SEO compounds in value over time — making it one of the highest long-term ROI channels in digital marketing.</div>
+
+  <div class="sh">The Three Pillars of SEO</div>
+  <div class="card-grid">
+    <div class="ic"><div class="ic-icon">⚙️</div><div class="ic-title">Technical SEO</div><div class="ic-body">Ensuring search engines can crawl and index your site effectively. Site speed, mobile-friendliness, URL structure, schema markup, and fixing crawl errors.</div></div>
+    <div class="ic"><div class="ic-icon">📝</div><div class="ic-title">On-Page SEO</div><div class="ic-body">Optimising the content and structure of individual pages — keyword usage, headings, meta descriptions, internal linking, and content quality and depth.</div></div>
+    <div class="ic"><div class="ic-icon">🔗</div><div class="ic-title">Off-Page SEO</div><div class="ic-body">Building the site's authority through external signals — primarily backlinks from credible, relevant sites, but also brand mentions, reviews, and social signals.</div></div>
+  </div>
+
+  <div class="sh">Keyword Research — The Foundation</div>
+  <p>Keyword research identifies the terms and phrases your target audience uses when searching for information, products, or services related to your offer. Good keyword research reveals not just what people search for, but <strong>how many people search for it, how competitive it is, and what they intend by it</strong>.</p>
+  <table class="styled-table">
+    <thead><tr><th>Keyword Type</th><th>Characteristics</th><th>Example</th><th>Strategy</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Head Keywords</strong></td><td>Short, high volume, highly competitive</td><td>"digital marketing"</td><td>Hard to rank for; build toward long-term</td></tr>
+      <tr><td><strong>Mid-Tail</strong></td><td>More specific, moderate volume, less competition</td><td>"digital marketing courses australia"</td><td>Good balance of volume and achievability</td></tr>
+      <tr><td><strong>Long-Tail</strong></td><td>Highly specific, lower volume, low competition</td><td>"advanced diploma digital marketing sydney online"</td><td>Highly targeted; strong intent; easier to rank</td></tr>
+    </tbody>
+  </table>
+
+  <div class="sh">The Long-Tail Principle</div>
+  <div class="hb neutral">
+    <div class="hb-t">Why Long-Tail Keywords Matter</div>
+    <p style="font-size:0.86rem;color:#bbb;margin:0;line-height:1.78;">Long-tail keywords collectively account for approximately 70% of all search traffic — but they are often undervalued because each individual keyword has relatively low search volume. The strategic insight is that a portfolio of 200 well-targeted long-tail keywords can deliver more qualified, high-intent traffic than competing for a handful of high-volume head terms dominated by established sites. For smaller organisations or new entrants, long-tail SEO is often the only viable path to meaningful organic visibility.</p>
+  </div>
+
+  <div class="sh">Common SEO Mistakes to Avoid</div>
+  <div class="acc">
+    <div class="acc-item"><div class="acc-h" onclick="toggleAcc(this)">Keyword stuffing <span class="acc-arr">&#9660;</span></div><div class="acc-b"><p>Overloading content with keywords in an attempt to rank — a tactic that worked in the early 2000s and now actively harms rankings. Modern algorithms evaluate natural language, context, and semantic relevance. Write for people first; keywords second.</p></div></div>
+    <div class="acc-item"><div class="acc-h" onclick="toggleAcc(this)">Ignoring page speed <span class="acc-arr">&#9660;</span></div><div class="acc-b"><p>Page speed is a confirmed Google ranking factor — and a UX factor of equal importance. More than half of mobile users abandon a page that takes longer than 3 seconds to load. A technically excellent content strategy can be undermined entirely by slow load times.</p></div></div>
+    <div class="acc-item"><div class="acc-h" onclick="toggleAcc(this)">Buying backlinks <span class="acc-arr">&#9660;</span></div><div class="acc-b"><p>Purchasing links from low-quality or irrelevant sites violates Google's guidelines and can result in manual penalties that tank rankings entirely. Legitimate link-building requires creating content worth linking to and building genuine relationships with other publishers in your space.</p></div></div>
+  </div>
+
+  <div class="pf"><button class="btn-prev" onclick="goTo(7)">&larr; Back</button><button class="btn-next" onclick="goTo(9)">Next: How Digital Ads Work &rarr;</button></div>
+</div>
+
+<!-- ══════════════════════════════
+     PAGE 9: HOW DIGITAL ADS WORK
+══════════════════════════════ -->
+<div class="page" id="page-9">
+  <div class="eyebrow">Topic 05 — Paid Media &amp; Advertising</div>
+  <h1 class="ptitle">5.1 How Digital<br><span>Ads Work</span></h1>
+  <div class="intro">Digital advertising has fundamentally different economics from traditional media. Understanding how the underlying systems work — particularly auction mechanics — is the prerequisite for using paid media effectively rather than just expensively.</div>
+
+  <div class="sh">The Auction Model</div>
+  <p>Most digital advertising — on Google, Meta, LinkedIn, and the programmatic web — is sold through real-time auctions, not fixed-price rate cards. Every time an ad placement is available (a search query, a social feed position, a website page load), an auction occurs in milliseconds, determining which advertiser's ad appears and what they pay.</p>
+
+  <div class="hb cyan">
+    <div class="hb-t">How Google's Ad Auction Works</div>
+    <p style="font-size:0.88rem;color:#ccc;margin:0 0 8px;line-height:1.85;">Contrary to popular belief, the highest bid does not always win. Google uses a metric called <strong>Ad Rank</strong> — a combination of your maximum bid, your Quality Score (the relevance and expected click-through rate of your ad and landing page), and the expected impact of ad extensions. A highly relevant ad with a lower bid can outrank a higher bid with poor relevance.</p>
+    <p style="font-size:0.88rem;color:#ccc;margin:0;line-height:1.85;">This means quality matters as much as budget. Improving your Quality Score directly reduces your cost-per-click — a financially significant insight that many advertisers miss entirely.</p>
+  </div>
+
+  <div class="sh">Key Digital Advertising Formats</div>
+  <div class="acc">
+    <div class="acc-item"><div class="acc-h" onclick="toggleAcc(this)">Search Advertising (PPC) <span class="acc-arr">&#9660;</span></div><div class="acc-b"><p>Text ads that appear in search engine results pages when users search for relevant terms. <strong>Highly intent-driven</strong> — you are reaching people who are actively searching for what you offer. Cost is per-click (PPC). Most effective for products or services with clear, searchable demand.</p></div></div>
+    <div class="acc-item"><div class="acc-h" onclick="toggleAcc(this)">Social Media Advertising <span class="acc-arr">&#9660;</span></div><div class="acc-b"><p>Paid placements within social feeds — on Meta (Facebook/Instagram), LinkedIn, TikTok, Pinterest, X. Unlike search ads, social ads reach people based on <strong>who they are, not what they are searching for</strong>. Powerful for brand awareness, interest-based targeting, and retargeting people who have already interacted with your brand.</p></div></div>
+    <div class="acc-item"><div class="acc-h" onclick="toggleAcc(this)">Display &amp; Programmatic <span class="acc-arr">&#9660;</span></div><div class="acc-b"><p>Visual banner and video ads placed across millions of websites through ad networks like Google Display Network. <strong>Programmatic</strong> advertising automates the buying and placement of these ads in real time using data. Effective for reach and retargeting at scale, but click-through rates are low and ad fraud remains an issue to manage.</p></div></div>
+    <div class="acc-item"><div class="acc-h" onclick="toggleAcc(this)">Retargeting / Remarketing <span class="acc-arr">&#9660;</span></div><div class="acc-b"><p>Serving ads specifically to people who have previously visited your website, engaged with your content, or taken a specific action. Since these audiences have already shown interest, they convert at significantly higher rates than cold audiences. Retargeting is often the highest-ROI use of paid media budget — particularly for longer consideration cycles.</p></div></div>
+  </div>
+
+  <div class="sh">Key Advertising Metrics Explained</div>
+  <div class="grey-block-grid">
+    <div class="gbi tall"><strong>CPM</strong>Cost per 1,000 impressions — the baseline unit for awareness-focused campaigns</div>
+    <div class="gbi tall"><strong>CPC</strong>Cost per click — what you pay each time someone clicks your ad; key metric for traffic campaigns</div>
+    <div class="gbi tall"><strong>CTR</strong>Click-through rate — % of people who saw your ad and clicked; indicator of creative relevance</div>
+    <div class="gbi tall"><strong>CPA</strong>Cost per acquisition — what you pay per conversion; the ultimate efficiency metric</div>
+    <div class="gbi tall"><strong>ROAS</strong>Return on ad spend — revenue generated per dollar spent on advertising; the profitability measure</div>
+    <div class="gbi tall"><strong>Quality Score</strong>Google's rating of ad relevance and landing page experience — directly affects cost and placement</div>
+  </div>
+
+  <div class="pf"><button class="btn-prev" onclick="goTo(8)">&larr; Back</button><button class="btn-next" onclick="goTo(10)">Next: Targeting &amp; Performance &rarr;</button></div>
+</div>
+
+<!-- ══════════════════════════════
+     PAGE 10: TARGETING & PERFORMANCE
+══════════════════════════════ -->
+<div class="page" id="page-10">
+  <div class="eyebrow">Topic 05 — Paid Media &amp; Advertising</div>
+  <h1 class="ptitle">5.2 Targeting &amp;<br><span>Performance</span></h1>
+  <div class="intro">The most significant advantage of digital advertising over traditional media is precision — the ability to reach specific people based on who they are, what they've done, and where they are in their journey. But precision without strategy produces expensive data, not results.</div>
+
+  <div class="sh">Targeting Dimensions Available in Digital Advertising</div>
+  <table class="styled-table">
+    <thead><tr><th>Targeting Type</th><th>What It Uses</th><th>Best For</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Demographic</strong></td><td>Age, gender, income, education, parental status</td><td>Products with clear demographic skew</td></tr>
+      <tr><td><strong>Geographic</strong></td><td>Country, city, postcode, radius from a location</td><td>Local businesses; region-specific offers</td></tr>
+      <tr><td><strong>Interest-Based</strong></td><td>Topics, pages, and content users engage with</td><td>Awareness campaigns; lifestyle brands</td></tr>
+      <tr><td><strong>Behavioural</strong></td><td>Online activity, purchase history, device use</td><td>Reaching in-market audiences</td></tr>
+      <tr><td><strong>Keyword (Search)</strong></td><td>Specific search terms entered</td><td>Capturing high-intent demand</td></tr>
+      <tr><td><strong>Custom Audiences</strong></td><td>Uploaded customer lists; website visitors</td><td>Retargeting; lookalike expansion</td></tr>
+      <tr><td><strong>Lookalike Audiences</strong></td><td>Platform finds users similar to existing customers</td><td>Efficient prospecting at scale</td></tr>
+    </tbody>
+  </table>
+
+  <div class="sh">The Privacy Shift — Targeting in Transition</div>
+  <p>The precision that made digital advertising so powerful was built on third-party cookies — small data files that tracked users across websites. Privacy regulations (GDPR in Europe, Australian Privacy Act reforms) and browser changes have significantly restricted this tracking infrastructure. <strong>The industry is in transition.</strong></p>
+  <p>Advertisers who built their entire strategy on third-party data are facing real challenges. The response has been a shift toward first-party data — information collected directly from customers with consent — and contextual targeting, which places ads based on the content being consumed rather than the user's behaviour history.</p>
+
+  <div class="sh">Building a Paid Media Strategy That Works</div>
+  <div class="steps">
+    <div class="step-item"><div class="step-left"><div class="step-dot">1</div><div class="step-line"></div></div><div class="step-content"><div class="step-title">Define Conversion Goals First</div><div class="step-body">What is success? Before spending a dollar, define exactly what action you want people to take and how you will measure it. Without a conversion goal, optimisation is impossible.</div></div></div>
+    <div class="step-item"><div class="step-left"><div class="step-dot">2</div><div class="step-line"></div></div><div class="step-content"><div class="step-title">Match Channel to Audience Intent</div><div class="step-body">Search ads work when people are actively searching for your solution. Social ads work when you need to create awareness or reach audiences who don't know they need you yet. Don't use the wrong tool for the job.</div></div></div>
+    <div class="step-item"><div class="step-left"><div class="step-dot">3</div><div class="step-line"></div></div><div class="step-content"><div class="step-title">Test Systematically</div><div class="step-body">A/B test creative, copy, audiences, and landing pages — but test one variable at a time. Changing multiple elements simultaneously makes it impossible to know what drove the change in performance.</div></div></div>
+    <div class="step-item"><div class="step-left"><div class="step-dot">4</div><div class="step-line"></div></div><div class="step-content"><div class="step-title">Optimise the Full Funnel</div><div class="step-body">Click-through rate is a vanity metric if the landing page converts poorly. Ad performance is only part of the equation — the destination experience matters as much as the ad itself.</div></div></div>
+  </div>
+
+  <div class="pf"><button class="btn-prev" onclick="goTo(9)">&larr; Back</button><button class="btn-next" onclick="goTo(11)">Next: Platform Ecosystems &rarr;</button></div>
+</div>
+
+<!-- ══════════════════════════════
+     PAGE 11: PLATFORM ECOSYSTEMS
+══════════════════════════════ -->
+<div class="page" id="page-11">
+  <div class="eyebrow">Topic 06 — Social Media &amp; Community</div>
+  <h1 class="ptitle">6.1 Platform<br><span>Ecosystems</span></h1>
+  <div class="intro">Each social platform is a distinct ecosystem with its own audience demographics, content norms, algorithm logic, and commercial culture. A strategy that works brilliantly on LinkedIn can fail completely on TikTok — not because the brand is wrong, but because the platform fit is wrong.</div>
+
+  <div class="sh">Platform Landscape Overview</div>
+  <table class="styled-table">
+    <thead><tr><th>Platform</th><th>Primary Audience</th><th>Content Format</th><th>Best For</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Facebook</strong></td><td>Broad (25–65+, skewing older)</td><td>Posts, video, groups, events</td><td>Community building; local business; retargeting; events</td></tr>
+      <tr><td><strong>Instagram</strong></td><td>18–44, lifestyle-oriented</td><td>Photos, Reels, Stories</td><td>Visual brands; lifestyle; influencer; e-commerce</td></tr>
+      <tr><td><strong>TikTok</strong></td><td>Under-35, entertainment-first</td><td>Short-form video only</td><td>Brand awareness; youth audiences; entertainment brands</td></tr>
+      <tr><td><strong>LinkedIn</strong></td><td>Professionals, B2B decision-makers</td><td>Articles, posts, video</td><td>B2B lead generation; thought leadership; recruitment</td></tr>
+      <tr><td><strong>YouTube</strong></td><td>Broad (all ages)</td><td>Long &amp; short-form video</td><td>Education; product demos; SEO-compounding content</td></tr>
+      <tr><td><strong>Pinterest</strong></td><td>Predominantly female, 25–45</td><td>Images, pins, boards</td><td>Home, fashion, food, lifestyle; purchase intent is high</td></tr>
+      <tr><td><strong>X (Twitter)</strong></td><td>News consumers, tech/finance</td><td>Text, threads, links</td><td>Real-time conversation; PR; crisis communication</td></tr>
+    </tbody>
+  </table>
+
+  <div class="sh">Choosing the Right Platforms</div>
+  <p>The instinct to be everywhere is understandable but counterproductive. Platform strategy should start not with the platform but with the audience: <strong>Where does your specific audience already spend their time, and in what mindset?</strong></p>
+  <div class="grey-block">
+    The mindset in which someone uses a platform is as important as the platform itself. On LinkedIn, users are in a professional frame of mind — they expect a certain register and respond to content that offers career value. On TikTok, the same user is in entertainment mode — they want to be surprised, entertained, or shown something genuinely useful in under 60 seconds. The same person, the same phone, completely different expectation. <strong>Platform strategy that ignores context will always underperform.</strong>
+  </div>
+
+  <div class="sh">Organic vs Paid Social — A Strategic View</div>
+  <div class="card-grid">
+    <div class="ic"><div class="ic-icon">🌱</div><div class="ic-title">Organic Social</div><div class="ic-body">Builds brand character, community, and long-term trust. Reach has declined significantly on most platforms. Requires consistent, quality content investment for compounding returns.</div></div>
+    <div class="ic"><div class="ic-icon">💰</div><div class="ic-title">Paid Social</div><div class="ic-body">Delivers precise reach, immediate scale, and measurable outcomes. Stops when budget stops. Most effective when built on strong organic foundations and clear audience data.</div></div>
+    <div class="ic"><div class="ic-icon">⚡</div><div class="ic-title">The Combination</div><div class="ic-body">Organic identifies your best-performing content. Paid amplifies it to targeted audiences. This "boost the best" approach is consistently more efficient than creating separate paid creative.</div></div>
+  </div>
+
+  <div class="pf"><button class="btn-prev" onclick="goTo(10)">&larr; Back</button><button class="btn-next" onclick="goTo(12)">Next: Algorithms &amp; Community &rarr;</button></div>
+</div>
+
+<!-- ══════════════════════════════
+     PAGE 12: ALGORITHMS & COMMUNITY
+══════════════════════════════ -->
+<div class="page" id="page-12">
+  <div class="eyebrow">Topic 06 — Social Media &amp; Community</div>
+  <h1 class="ptitle">6.2 Algorithms<br><span>&amp; Community</span></h1>
+  <div class="intro">Social media algorithms determine what content gets shown — and what disappears. Understanding how they work is not about gaming the system; it is about creating content that genuinely matches what platforms reward, because platforms reward content that keeps their users engaged.</div>
+
+  <div class="sh">How Social Algorithms Work</div>
+  <p>Social algorithms predict which content each user is most likely to engage with — and show them more of it. They are trained on user behaviour: what people watch, like, share, save, comment on, and how long they pause on each piece of content.</p>
+  <p>This means <strong>algorithms are not the enemy of good content — they are the amplifier of it</strong>. Content that generates genuine engagement signals gets pushed to more people. Content that people scroll past immediately gets suppressed. The incentive is clear: create content your specific audience actually wants to see.</p>
+
+  <div class="sh">Signals That Drive Algorithmic Reach</div>
+  <div class="grey-block-grid">
+    <div class="gbi tall"><strong>Watch Time</strong>For video: how long users watch before scrolling away. The single most important signal on TikTok and YouTube</div>
+    <div class="gbi tall"><strong>Save Rate</strong>Users saving content signals high perceived value — one of the strongest positive signals on Instagram</div>
+    <div class="gbi tall"><strong>Comment Quality</strong>Meaningful comments (not just emoji reactions) signal deep engagement and push content to wider audiences</div>
+    <div class="gbi tall"><strong>Share Rate</strong>Shares and sends are the highest-value engagement signal — users are staking their own reputation on the content</div>
+    <div class="gbi tall"><strong>Profile Visits</strong>Content that drives viewers to visit the creator's profile signals genuine interest and boosts subsequent posts</div>
+    <div class="gbi tall"><strong>Recency</strong>Most platforms favour fresh content — timing posts when your audience is most active improves initial engagement velocity</div>
+  </div>
+
+  <div class="sh">Building Community — Beyond Audience</div>
+  <p>An audience watches. A community participates. The distinction matters because communities are self-sustaining in a way that audiences are not. When members of a community interact with each other — not just with the brand — the brand's presence is reinforced through peer relationships that no marketing budget can manufacture.</p>
+  <div class="steps">
+    <div class="step-item"><div class="step-left"><div class="step-dot">1</div><div class="step-line"></div></div><div class="step-content"><div class="step-title">Establish a Shared Identity</div><div class="step-body">Communities form around shared values, interests, or experiences — not around brands. Define the identity of your community around what your audience cares about, with your brand as the convener, not the centre.</div></div></div>
+    <div class="step-item"><div class="step-left"><div class="step-dot">2</div><div class="step-line"></div></div><div class="step-content"><div class="step-title">Create Participation, Not Just Content</div><div class="step-body">Ask questions, run challenges, invite user-generated content, facilitate conversations. Community is built through interaction — not through publishing, however polished.</div></div></div>
+    <div class="step-item"><div class="step-left"><div class="step-dot">3</div><div class="step-line"></div></div><div class="step-content"><div class="step-title">Recognise and Reward Members</div><div class="step-body">Highlight community members, share their contributions, respond to comments personally. The feeling of being seen by a brand is surprisingly rare — and disproportionately powerful when it happens.</div></div></div>
+  </div>
+
+  <div class="pf"><button class="btn-prev" onclick="goTo(11)">&larr; Back</button><button class="btn-next" onclick="goTo(13)">Next: Metrics That Matter &rarr;</button></div>
+</div>
+
+<!-- ══════════════════════════════
+     PAGE 13: METRICS THAT MATTER
+══════════════════════════════ -->
+<div class="page" id="page-13">
+  <div class="eyebrow">Topic 07 — Analytics &amp; Measurement</div>
+  <h1 class="ptitle">7.1 Metrics<br><span>That Matter</span></h1>
+  <div class="intro">Digital marketing produces more data than any previous form of marketing. The challenge is not accessing data — it is knowing which numbers matter, what they actually tell you, and how to use them to make better decisions rather than just better-looking reports.</div>
+
+  <div class="sh">Vanity Metrics vs Actionable Metrics</div>
+  <p>Vanity metrics look impressive in reports but do not reliably connect to business outcomes. Actionable metrics indicate something meaningful about audience behaviour and performance — and suggest what to do differently.</p>
+  <table class="styled-table">
+    <thead><tr><th>Vanity Metric</th><th>Why It Misleads</th><th>More Useful Alternative</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Follower Count</strong></td><td>Says nothing about engagement, reach, or sales potential. Can be inflated by inauthentic accounts</td><td>Engagement rate; follower growth rate; reach per post</td></tr>
+      <tr><td><strong>Page Views</strong></td><td>High traffic from the wrong audience is worthless. Doesn't indicate quality of visit</td><td>Time on page; scroll depth; conversion rate by traffic source</td></tr>
+      <tr><td><strong>Email Open Rate</strong></td><td>Apple's Mail Privacy Protection has made open rates unreliable since 2021</td><td>Click-through rate; conversion rate; revenue per email</td></tr>
+      <tr><td><strong>Impressions</strong></td><td>An ad being served doesn't mean it was seen or remembered</td><td>Reach; frequency; brand recall (brand lift studies)</td></tr>
+      <tr><td><strong>Likes</strong></td><td>Passive, low-effort signal with limited predictive value for business outcomes</td><td>Shares; saves; comments; click-throughs; conversions</td></tr>
+    </tbody>
+  </table>
+
+  <div class="sh">The Metrics Framework: Match Metrics to Goals</div>
+  <div class="card-grid">
+    <div class="ic"><div class="ic-icon">📣</div><div class="ic-title">Awareness Goals</div><div class="ic-body">Reach, unique impressions, brand search volume lift, share of voice, video view rate (at defined thresholds).</div></div>
+    <div class="ic"><div class="ic-icon">🤝</div><div class="ic-title">Engagement Goals</div><div class="ic-body">Engagement rate, comments, saves, shares, time on site, pages per session, return visitor rate.</div></div>
+    <div class="ic"><div class="ic-icon">📧</div><div class="ic-title">Lead Generation Goals</div><div class="ic-body">Form submissions, email sign-ups, cost per lead (CPL), lead quality score, sales-qualified lead (SQL) rate.</div></div>
+    <div class="ic"><div class="ic-icon">💳</div><div class="ic-title">Conversion Goals</div><div class="ic-body">Conversion rate, cost per acquisition (CPA), return on ad spend (ROAS), average order value (AOV), customer lifetime value (CLV).</div></div>
+  </div>
+
+  <div class="sh">Google Analytics 4 — What Changed</div>
+  <p>In 2023, Google replaced Universal Analytics with Google Analytics 4 (GA4) — a significant architectural change that moved from session-based tracking to event-based tracking, and integrated web and app data. <strong>Key differences that matter for marketers:</strong></p>
+  <div class="grey-block">
+    <strong>Sessions → Events:</strong> GA4 tracks individual user interactions (events) rather than grouping everything into sessions. This gives a more granular picture of how users actually engage with content.<br><br>
+    <strong>Bounce Rate → Engagement Rate:</strong> GA4 replaced bounce rate with engagement rate — the percentage of sessions that lasted more than 10 seconds, had a conversion, or had 2+ page views. A more nuanced signal of quality.<br><br>
+    <strong>Predictive Metrics:</strong> GA4 uses machine learning to provide predictive metrics — purchase probability, churn probability — allowing smarter audience segmentation for advertising.<br><br>
+    <strong>Privacy-Ready Architecture:</strong> GA4 was designed for a cookie-restricted future, using modelling to fill gaps where tracking is incomplete. This makes it more durable as privacy regulations tighten.
+  </div>
+
+  <div class="pf"><button class="btn-prev" onclick="goTo(12)">&larr; Back</button><button class="btn-next" onclick="goTo(14)">Next: Attribution &amp; Reporting &rarr;</button></div>
+</div>
+
+<!-- ══════════════════════════════
+     PAGE 14: ATTRIBUTION & REPORTING
+══════════════════════════════ -->
+<div class="page" id="page-14">
+  <div class="eyebrow">Topic 07 — Analytics &amp; Measurement</div>
+  <h1 class="ptitle">7.2 Attribution<br><span>&amp; Reporting</span></h1>
+  <div class="intro">Attribution is the practice of assigning credit for a conversion to the marketing touchpoints that contributed to it. It sounds simple — but in a multi-channel world where a customer might see a Facebook ad, read a blog post, click a search ad, and then convert via direct traffic, deciding who gets credit is far from straightforward.</div>
+
+  <div class="sh">Attribution Models Explained</div>
+  <div class="acc">
+    <div class="acc-item"><div class="acc-h" onclick="toggleAcc(this)">Last-Click Attribution <span class="acc-arr">&#9660;</span></div><div class="acc-b"><p>100% of the credit goes to the last channel the customer clicked before converting. <strong>Simple and common — but deeply misleading</strong>. It systematically over-credits conversion channels (like branded search) and under-credits awareness channels that started the journey (like display or social). Decisions made on last-click data will defund top-of-funnel investment.</p></div></div>
+    <div class="acc-item"><div class="acc-h" onclick="toggleAcc(this)">First-Click Attribution <span class="acc-arr">&#9660;</span></div><div class="acc-b"><p>All credit goes to the first touchpoint. Values awareness and discovery channels but ignores everything that moved the customer from consideration to conversion. The mirror-image problem of last-click.</p></div></div>
+    <div class="acc-item"><div class="acc-h" onclick="toggleAcc(this)">Linear Attribution <span class="acc-arr">&#9660;</span></div><div class="acc-b"><p>Credit is distributed equally across all touchpoints in the conversion path. More representative than single-touch models, but treats all touchpoints as equally important — which is rarely accurate. A brand awareness display impression and a high-intent search click are not equal contributors.</p></div></div>
+    <div class="acc-item"><div class="acc-h" onclick="toggleAcc(this)">Data-Driven Attribution <span class="acc-arr">&#9660;</span></div><div class="acc-b"><p>Uses machine learning to analyse which touchpoints actually influenced conversion — comparing converting and non-converting paths to identify genuine impact. The most accurate model when sufficient data is available. Now the default in Google Ads and GA4. Requires scale (typically 300+ conversions per month) to be statistically meaningful.</p></div></div>
+  </div>
+
+  <div class="sh">Building Reports That Drive Decisions</div>
+  <p>Most marketing reports describe what happened. The best ones explain why it happened and what to do next. The difference between reporting and analysis is the presence of <strong>insight and recommendation</strong> — turning data into direction.</p>
+  <div class="steps">
+    <div class="step-item"><div class="step-left"><div class="step-dot">1</div><div class="step-line"></div></div><div class="step-content"><div class="step-title">Start With Business Goals, Not Data</div><div class="step-body">Structure your report around the question your stakeholders actually care about — "Are we on track to hit our lead target?" — not around all the data you have access to. Relevance over completeness.</div></div></div>
+    <div class="step-item"><div class="step-left"><div class="step-dot">2</div><div class="step-line"></div></div><div class="step-content"><div class="step-title">Establish Baselines and Benchmarks</div><div class="step-body">Numbers without context are meaningless. A 2% conversion rate is excellent or terrible depending on your industry and channel. Compare against previous periods, targets, and industry benchmarks.</div></div></div>
+    <div class="step-item"><div class="step-left"><div class="step-dot">3</div><div class="step-line"></div></div><div class="step-content"><div class="step-title">Surface the Insight, Not Just the Number</div><div class="step-body">"Email CTR dropped 18% this month" is data. "Email CTR dropped 18% — likely driven by the subject line change on 14 March; our A/B test suggests reverting to benefit-led subjects" is insight. This is the difference between descriptive and analytical reporting.</div></div></div>
+    <div class="step-item"><div class="step-left"><div class="step-dot">4</div><div class="step-line"></div></div><div class="step-content"><div class="step-title">Recommend a Clear Next Action</div><div class="step-body">Every report should end with: what should we do differently as a result of this data? If the report doesn't change behaviour, it didn't need to be written.</div></div></div>
+  </div>
+
+  <div class="enrol-banner">
+    <div>
+      <h3>Advanced Diploma of Digital Marketing</h3>
+      <p>Canterbury Training &amp; Development Institute — nationally accredited, industry-aligned delivery</p>
+    </div>
+    <a class="enrol-btn" href="https://canterburytdi.edu.au/advanced-diploma-of-digital-marketing" target="_blank">Enrol Now &rarr;</a>
+  </div>
+
+  <div class="pf"><button class="btn-prev" onclick="goTo(13)">&larr; Back</button><button class="btn-next" onclick="goTo(15)">Take the Knowledge Check &rarr;</button></div>
+</div>
+
+<!-- ══════════════════════════════
+     PAGE 15: QUIZ
+══════════════════════════════ -->
+<div class="page" id="page-15">
+  <div class="eyebrow">Knowledge Check</div>
+  <h1 class="ptitle">Test Your<br><span>Knowledge</span></h1>
+  <div class="intro">Ten questions covering the key concepts from all seven topics. Select your answer, confirm it, and get immediate feedback with a full explanation. Your total score is shown at the end.</div>
+
+  <div class="quiz-wrap">
+    <div class="quiz-hdr">
+      <div class="quiz-title">Digital Marketing — Knowledge Check</div>
+      <div class="quiz-ctr" id="qCtr">Question 1 of 10</div>
+    </div>
+    <div class="quiz-prog"><div class="quiz-prog-fill" id="qProg" style="width:10%"></div></div>
+    <div id="qContent"></div>
+    <div class="score-box" id="scoreBox">
+      <div class="score-num" id="scoreNum"></div>
+      <div class="score-lbl">correct answers</div>
+      <div class="score-msg" id="scoreMsg"></div>
+      <button class="btn-next" style="margin-top:18px;" onclick="retakeQ()">&#8635; Retake Quiz</button>
+    </div>
+    <div class="quiz-nav">
+      <button class="btn-prev" id="qPrev" style="display:none;" onclick="qPrevFn()">&larr; Previous</button>
+      <button class="btn-next" id="qNext" style="display:none;" onclick="qNextFn()">Next &rarr;</button>
+    </div>
+  </div>
+
+  <div class="pf"><button class="btn-prev" onclick="goTo(14)">&larr; Back</button><button class="btn-next" onclick="goTo(16)">Next Steps &rarr;</button></div>
+</div>
+
+<!-- ══════════════════════════════
+     PAGE 16: NEXT STEPS
+══════════════════════════════ -->
+<div class="page" id="page-16">
+  <div class="eyebrow">You've Completed the Preview</div>
+  <h1 class="ptitle">Next<br><span>Steps</span></h1>
+
+  <div class="complete-card">
+    <div class="complete-icon">📡</div>
+    <h2>Well done.</h2>
+    <p>You've explored the full digital marketing landscape — from audience strategy and content, through search, paid media, social, and analytics.</p>
+    <a class="btn-next" href="https://canterburytdi.edu.au/advanced-diploma-of-digital-marketing" target="_blank" style="display:inline-block;margin-bottom:16px;">Enrol in the Advanced Diploma &rarr;</a>
+  </div>
+
+  <div class="sh">What the Qualification Develops</div>
+  <div class="card-grid">
+    <div class="ic"><div class="ic-icon">🎯</div><div class="ic-title">Strategy</div><div class="ic-body">Building integrated digital marketing strategies aligned to business objectives and audience insight.</div></div>
+    <div class="ic"><div class="ic-icon">✍️</div><div class="ic-title">Content</div><div class="ic-body">Developing and executing content plans across multiple formats and channels with consistent brand voice.</div></div>
+    <div class="ic"><div class="ic-icon">🔍</div><div class="ic-title">SEO &amp; SEM</div><div class="ic-body">Practical application of search engine optimisation and paid search campaign management.</div></div>
+    <div class="ic"><div class="ic-icon">📊</div><div class="ic-title">Data &amp; Analytics</div><div class="ic-body">Reading and acting on campaign data — from platform dashboards to GA4 — to optimise performance.</div></div>
+  </div>
+
+  <div class="pill-wrap" style="margin:20px 0 10px;">
+    <span class="pill bright">Advanced Diploma</span><span class="pill bright">Nationally Recognised</span><span class="pill bright">Industry-Aligned</span><span class="pill bright">Canterbury TDI</span>
+  </div>
+
+  <div class="enrol-banner">
+    <div>
+      <h3>Advanced Diploma of Digital Marketing</h3>
+      <p>Canterbury Training &amp; Development Institute — take the next step in your marketing career</p>
+    </div>
+    <a class="enrol-btn" href="https://canterburytdi.edu.au/advanced-diploma-of-digital-marketing" target="_blank">Learn More &rarr;</a>
+  </div>
+
+  <div class="pf"><button class="btn-prev" onclick="goTo(15)">&larr; Back</button><div></div></div>
+</div>
+
+      </div><!-- /content-inner -->
+    </div><!-- /content-area -->
+  </div><!-- /main-layout -->
+</div><!-- /app -->
+
+<div id="toast"></div>
+
+<script>
+/* ── SPLASH ── */
+function startApp(){
+  document.getElementById('splash').classList.add('hidden');
+  setTimeout(function(){
+    document.getElementById('splash').style.display='none';
+    var a=document.getElementById('app');
+    a.classList.add('active');
+    updateProgress();
+    initQuiz();
+  },650);
+}
+
+/* ── NAVIGATION ── */
+var visited={};
+var totalPages=17;
+
+function goTo(id){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
+  var pg=document.getElementById('page-'+id);
+  if(pg){pg.classList.add('active');}
+  document.querySelectorAll('.nav-item').forEach(function(n){n.classList.remove('active');});
+  var ni=document.getElementById('nav-'+id);
+  if(ni){
+    ni.classList.add('active');
+    if(!ni.classList.contains('done')){ni.classList.add('done');}
+  }
+  visited[id]=true;
+  updateProgress();
+  document.querySelector('.content-area').scrollTop=0;
+  showToast('Section loaded');
+  if(id===15)initQuiz();
+}
+
+function updateProgress(){
+  var v=Object.keys(visited).length;
+  var pct=Math.min(100,Math.round((v/totalPages)*100));
+  document.getElementById('progFill').style.width=pct+'%';
+  document.getElementById('progPct').textContent=pct+'%';
+}
+
+/* ── ACCORDION ── */
+function toggleAcc(h){
+  var b=h.nextElementSibling;
+  var isOpen=h.classList.contains('open');
+  h.parentElement.parentElement.querySelectorAll('.acc-h').forEach(function(hh){
+    hh.classList.remove('open');
+    hh.nextElementSibling.classList.remove('open');
+  });
+  if(!isOpen){h.classList.add('open');b.classList.add('open');}
+}
+
+/* ── TOAST ── */
+function showToast(msg){
+  var t=document.getElementById('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(function(){t.classList.remove('show');},1400);
+}
+
+/* ── QUIZ ── */
+var QUIZ=[
+  {q:"Which of the following best describes the most significant change the internet brought to marketing?",
+   opts:["It made advertising much cheaper for large corporations","It gave audiences the ability to search, compare, ignore, and share — shifting power away from brands","It eliminated the need for creative advertising","It made television advertising obsolete"],
+   c:1,fb:"The internet's most profound marketing impact was the power shift from brands to audiences. Previously, brands controlled the channel, message, and timing. Digital channels gave audiences the ability to seek information on their own terms, filter out irrelevant messages, and share opinions publicly — fundamentally changing the relationship between brands and people."},
+  {q:"In the Owned/Earned/Paid media model, which type of media is considered most credible — and why?",
+   opts:["Paid media — because it reaches the largest audience","Owned media — because the brand has full control over the message","Earned media — because it comes from third parties rather than the brand itself","Paid media — because it is the most expensive"],
+   c:2,fb:"Earned media — press coverage, reviews, word-of-mouth, organic shares — carries the highest credibility because it comes from sources independent of the brand. Audiences apply healthy scepticism to brand-controlled content (owned) and advertising (paid). A recommendation from a trusted third party carries social proof that no amount of budget can replicate."},
+  {q:"A well-constructed marketing persona goes beyond demographics to include which of the following?",
+   opts:["The brand's sales targets for that customer segment","Motivations, frustrations, goals, and online behaviour patterns","The customer's annual income and postcode only","The marketing channels the brand prefers to use"],
+   c:1,fb:"Effective personas are built on psychographic and behavioural depth — not just demographic surface data. Knowing that your persona is a 34-year-old marketing coordinator tells you little. Knowing that she is frustrated by an inability to prove ROI, consumes LinkedIn content at lunch, and wants tools that make her look strategic in meetings — tells you how to speak to her, what to create, and where to reach her."},
+  {q:"A user who searches 'best digital marketing courses Australia 2024 comparison' is most likely in which stage of the buyer journey?",
+   opts:["Awareness — they are learning about digital marketing for the first time","Transactional — they are ready to enrol immediately","Consideration — they are actively comparing options before making a decision","Navigational — they are looking for a specific institution's website"],
+   c:2,fb:"The query 'best... comparison' signals commercial intent — the user knows what they want (a digital marketing course), knows they are in Australia, and is now comparing options. This is classic consideration-stage behaviour. The right marketing response is comparison content, reviews, outcome data, and clear differentiation — not a basic explainer about what digital marketing is."},
+  {q:"What is the primary reason long-tail keywords are strategically valuable despite having lower individual search volumes?",
+   opts:["They are cheaper to rank for in paid search auctions","They represent 70% of all search traffic collectively, attract higher intent, and are less competitive","They are the only type of keyword Google indexes","Long-tail keywords are not valuable — head terms should always be prioritised"],
+   c:1,fb:"Long-tail keywords are individually low-volume but collectively dominant — accounting for approximately 70% of all search queries. More importantly, they indicate specific intent (someone searching 'advanced diploma digital marketing Sydney online' knows exactly what they want), making conversion rates significantly higher. For organisations competing against established sites on head terms, long-tail is often the only realistic path to meaningful organic visibility."},
+  {q:"In Google's ad auction system, what factor means that the highest bidder does not always win the ad placement?",
+   opts:["Google randomly selects winners to ensure fairness","Ad Rank — which combines bid with Quality Score, meaning relevant, high-quality ads can outrank higher bids","Advertisers with longer account histories always receive priority","The time of day the auction occurs determines priority"],
+   c:1,fb:"Ad Rank is Google's auction mechanism — a formula combining maximum bid and Quality Score (which reflects ad relevance, expected click-through rate, and landing page experience). This means a well-targeted, highly relevant ad with a lower bid can outrank a high bid with poor relevance. Practically, improving Quality Score directly reduces cost-per-click — making it one of the most financially significant levers in paid search management."},
+  {q:"Which social media platform is most appropriate for a B2B company targeting senior procurement decision-makers?",
+   opts:["TikTok — because it reaches the largest daily active user base","Instagram — because it is the most visual platform","LinkedIn — because its user base is predominantly professionals in a work mindset","Pinterest — because it has the highest purchase intent of any platform"],
+   c:2,fb:"LinkedIn's differentiation is its audience context — users are in a professional, work-oriented mindset when using the platform. For B2B marketing targeting decision-makers, this mindset alignment is critical. A procurement manager on LinkedIn is receptive to industry insights, case studies, and business-relevant content in a way they are not on Instagram or TikTok, where they are in personal/entertainment mode."},
+  {q:"Why has email open rate become an unreliable performance metric since 2021?",
+   opts:["Email open rates were always unreliable and were never a valid metric","Apple's Mail Privacy Protection pre-loads email content, recording opens even when emails are not actually opened","Email marketing has declined in use, making sample sizes too small","Open rates are now hidden by GDPR regulations in all markets"],
+   c:1,fb:"Apple's Mail Privacy Protection (launched September 2021) pre-fetches email content for users who have opted in — causing email clients to record an 'open' regardless of whether the user actually opened the email. This inflates open rates for affected audiences and makes them an unreliable performance signal. Marketers should shift focus to click-through rate, click-to-open rate, and conversion metrics as more reliable indicators of engagement."},
+  {q:"Which attribution model is most likely to undervalue top-of-funnel marketing channels like display advertising or social awareness content?",
+   opts:["Data-driven attribution","Linear attribution","Last-click attribution","Time-decay attribution"],
+   c:2,fb:"Last-click attribution assigns 100% of conversion credit to the final touchpoint — typically a branded search or direct visit. This systematically undercredits the awareness and consideration channels that introduced the customer to the brand in the first place. Organisations using last-click data will consistently defund their top-of-funnel investment, eventually starving the bottom of funnel of new entrants. Data-driven attribution, by contrast, uses machine learning to distribute credit based on genuine influence."},
+  {q:"The concept of 'search intent' in digital marketing refers to:",
+   opts:["The number of times a keyword is searched per month","The underlying goal or motivation behind a search query — what the user is actually trying to accomplish","The technical difficulty of ranking for a particular keyword","The geographic location from which a search originates"],
+   c:1,fb:"Search intent is the 'why behind the query' — and matching content to intent is one of the most powerful principles in both SEO and paid search. A query like 'what is content marketing' signals informational intent (early journey, wants to learn). A query like 'content marketing agency Melbourne pricing' signals commercial intent (comparing options, closer to a decision). Serving the right content type to each intent dramatically improves both organic rankings and conversion rates."}
+];
+
+var qIdx=0,qScore=0,qAns={},pendingSel=null;
+
+function initQuiz(){
+  qIdx=0;qScore=0;qAns={};pendingSel=null;
+  if(document.getElementById('qContent'))renderQ();
+}
+
+function renderQ(){
+  var el=document.getElementById('qContent');if(!el)return;
+  var q=QUIZ[qIdx];
+  document.getElementById('qCtr').textContent='Question '+(qIdx+1)+' of '+QUIZ.length;
+  document.getElementById('qProg').style.width=Math.round(((qIdx+1)/QUIZ.length)*100)+'%';
+  document.getElementById('scoreBox').classList.remove('show');
+  var answered=qAns[qIdx];
+  var html='<div class="quiz-q">'+(qIdx+1)+'. '+q.q+'</div><div class="quiz-opts">';
+  q.opts.forEach(function(o,i){
+    var cls='quiz-opt';
+    if(answered!==undefined){cls+=' qd';if(i===q.c)cls+=' qc';else if(i===answered)cls+=' qw';}
+    else if(i===pendingSel){cls+=' sel';}
+    html+='<div class="'+cls+'" onclick="selectOpt('+i+')">';
+    html+='<div class="quiz-radio"></div>';
+    html+='<span>'+o+'</span></div>';
+  });
+  html+='</div>';
+  if(answered===undefined&&pendingSel!==null){
+    html+='<button id="qConfirm" class="btn-next" style="margin-top:14px;padding:9px 24px;" onclick="ansQ()">Confirm Answer</button>';
+  }
+  if(answered!==undefined){
+    var ok=answered===q.c;
+    html+='<div class="quiz-fb show '+(ok?'ok':'no')+'">'+(ok?'&#9989; ':'&#10060; ')+q.fb+'</div>';
+  }
+  el.innerHTML=html;
+  document.getElementById('qNext').style.display=answered!==undefined?'flex':'none';
+  document.getElementById('qNext').textContent=qIdx<QUIZ.length-1?'Next \u2192':'See Results \u2192';
+  document.getElementById('qPrev').style.display=qIdx>0?'flex':'none';
+}
+
+function selectOpt(i){if(qAns[qIdx]!==undefined)return;pendingSel=i;renderQ();}
+
+function ansQ(){
+  if(pendingSel===null||qAns[qIdx]!==undefined)return;
+  qAns[qIdx]=pendingSel;
+  if(pendingSel===QUIZ[qIdx].c)qScore++;
+  pendingSel=null;renderQ();
+}
+
+function qNextFn(){pendingSel=null;if(qIdx<QUIZ.length-1){qIdx++;renderQ();}else showScore();}
+function qPrevFn(){pendingSel=null;if(qIdx>0){qIdx--;renderQ();}}
+
+function showScore(){
+  var pct=Math.round((qScore/QUIZ.length)*100);
+  document.getElementById('qContent').innerHTML='';
+  document.getElementById('qNext').style.display='none';
+  document.getElementById('qPrev').style.display='none';
+  document.getElementById('qCtr').textContent='Complete';
+  document.getElementById('qProg').style.width='100%';
+  var sb=document.getElementById('scoreBox');sb.classList.add('show');
+  document.getElementById('scoreNum').textContent=qScore+'/'+QUIZ.length;
+  var msg=pct>=90?'&#127942; Outstanding — excellent strategic grasp across all topics.':
+          pct>=70?'&#9989; Well done! Review the questions you missed.':
+          pct>=50?'&#128218; Good effort — revisit the sections that tripped you up.':
+                  '&#128260; Worth reviewing the content before your formal study.';
+  document.getElementById('scoreMsg').innerHTML='<strong style="color:var(--cyan);">'+pct+'%</strong> &mdash; '+msg;
+}
+
+function retakeQ(){qIdx=0;qScore=0;qAns={};pendingSel=null;renderQ();}
+
+visited[0]=true;
+</script>
+</body>
+</html>

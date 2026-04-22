@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A free introduction to artificial intelligence from CTDI — covering what AI is, how it works, ethics, tools, and career pathways. No prior knowledge required.">
+<title>Introduction to Artificial Intelligence | CTDI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#111111;--white:#ffffff;
+  --lime:#ff2eff;--lime-dark:#cc00cc;
+  --success:#3dba6f;
+  --charcoal:#1c1c1c;--card-bg:#181818;--mid:#222222;
+  --grey:#6b6b6b;--grey-l:#9a9a9a;
+  --border:rgba(255,255,255,0.09);--border-s:rgba(255,255,255,0.24);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;font-family:'Inter',system-ui,sans-serif;background:var(--black);color:var(--white);font-size:16px;line-height:1.6;}
+
+/* ── SPLASH ── */
+#splash{position:fixed;inset:0;background:var(--black);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;gap:22px;transition:opacity .6s ease;}
+#splash.hidden{opacity:0;pointer-events:none;}
+.splash-logo img{height:80px;border-radius:0;object-fit:contain;}
+.splash-badge{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(2rem,5vw,3.2rem);text-align:center;line-height:1.05;letter-spacing:0.01em;text-transform:uppercase;}
+.splash-badge .w{color:var(--white);}
+.splash-badge .g{color:#666;}
+.splash-unit{font-size:0.78rem;color:var(--grey);letter-spacing:0.1em;text-transform:uppercase;text-align:center;}
+.splash-bar-wrap{width:240px;height:2px;background:#252528;border-radius:2px;overflow:hidden;}
+@keyframes loadbar{to{width:100%;}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── APP SHELL ── */
+#app{display:none;height:100vh;flex-direction:column;}
+#app.active{display:flex;}
+
+/* ── TOPBAR ── */
+.topbar{height:68px;background:#000;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 20px;gap:14px;flex-shrink:0;}
+.topbar-logo img{height:50px;object-fit:contain;}
+.topbar-divider{width:1px;height:26px;background:var(--border);}
+.topbar-title{font-family:'Bricolage Grotesque',sans-serif;font-size:0.82rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#585858;}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:10px;}
+.prog-wrap{width:100px;height:3px;background:#252528;border-radius:2px;overflow:hidden;}
+
+.prog-pct{font-size:0.72rem;color:#585858;font-weight:500;}
+
+/* ── LAYOUT ── */
+.main-layout{display:flex;flex:1;overflow:hidden;}
+
+/* ── SIDEBAR ── */
+.sidebar{width:268px;background:var(--charcoal);border-right:1px solid var(--border);overflow-y:auto;flex-shrink:0;padding:12px 0 32px;}
+.sidebar::-webkit-scrollbar{width:3px;}.sidebar::-webkit-scrollbar-thumb{background:#303030;border-radius:2px;}
+.sb-lbl{font-family:'Bricolage Grotesque',sans-serif;font-size:0.65rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--lime);padding:14px 14px 4px;opacity:0.7;}
+.nav-item{display:flex;align-items:center;gap:9px;padding:8px 14px;cursor:pointer;border-left:3px solid transparent;font-size:0.8rem;color:#585860;transition:all .15s;}
+.nav-item:hover{background:rgba(255,255,255,0.03);color:#aaa;}
+.nav-num{width:18px;height:18px;border-radius:50%;background:#252528;display:flex;align-items:center;justify-content:center;font-size:0.58rem;font-weight:700;flex-shrink:0;color:#777;}
+.nav-label{flex:1;line-height:1.25;}
+
+/* ── CONTENT ── */
+.content-area{flex:1;overflow-y:auto;padding:34px 42px;}
+.content-inner{max-width:860px;margin:0 auto;}
+.content-area::-webkit-scrollbar{width:4px;}.content-area::-webkit-scrollbar-thumb{background:#252528;border-radius:2px;}
+.page{display:none;animation:fadeIn .3s ease;}.page.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── TYPOGRAPHY ── */
+.eyebrow{font-family:'Bricolage Grotesque',sans-serif;font-size:0.68rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#555;margin-bottom:7px;}
+h1.ptitle{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(2rem,3.8vw,3rem);font-weight:800;line-height:1.05;margin-bottom:10px;color:var(--white);text-transform:uppercase;letter-spacing:0.01em;}
+.intro{font-size:0.93rem;color:#9090a0;max-width:630px;margin-bottom:26px;border-left:3px solid rgba(184,255,0,0.35);padding-left:14px;line-height:1.8;}
+.sh{font-family:'Bricolage Grotesque',sans-serif;font-size:0.88rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--lime);margin:28px 0 10px;display:flex;align-items:center;gap:9px;}
+.sh::after{content:'';flex:1;height:1px;background:rgba(184,255,0,0.12);}
+p{margin-bottom:11px;color:#c0c0c0;line-height:1.78;}
+p strong{color:var(--white);}
+p em{color:#bbb;font-style:italic;}
+
+/* ── CARD GRID ── */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:16px 0;}
+.ic{background:var(--card-bg);border:1px solid var(--border);border-radius:8px;padding:16px;transition:transform .2s,border-color .2s;}
+.ic:hover{transform:translateY(-2px);border-color:rgba(184,255,0,0.4);}
+.ic-icon{font-size:1.7rem;margin-bottom:7px;}
+.ic-title{font-family:'Bricolage Grotesque',sans-serif;font-size:0.85rem;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:4px;color:var(--white);}
+.ic-body{font-size:0.78rem;color:#666;line-height:1.65;}
+
+/* ── GREY BLOCKS ── */
+.grey-block{background:#1e1e1e;border-radius:4px;padding:14px 18px;font-size:0.88rem;color:#d0d0d0;line-height:1.78;margin:8px 0;}
+.grey-block strong{color:#fff;}
+.grey-block ul{padding-left:18px;}.grey-block li{margin-bottom:4px;}
+.grey-block-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:14px 0;}
+.gbi{background:#1e1e1e;border-radius:4px;padding:14px 18px;font-size:0.86rem;color:#c0c0c0;line-height:1.65;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:500;min-height:60px;transition:background .18s;}
+.gbi:hover{background:#262626;}
+.gbi.tall{min-height:84px;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;justify-content:center;}
+.gbi strong{color:#fff;display:block;font-size:0.82rem;margin-bottom:3px;}
+
+/* ── HIGHLIGHT BLOCKS ── */
+.hb{border-radius:8px;padding:16px 20px;margin:14px 0;}
+.hb.neutral{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);}
+.hb.light{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.2);}
+.hb.dark{background:rgba(0,0,0,0.35);border:1px solid rgba(255,255,255,0.1);}
+.hb-t{font-size:0.7rem;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:#555;margin-bottom:7px;}
+.hb.light .hb-t{color:#999;}
+
+/* ── ACCORDION ── */
+.acc{margin:12px 0;}
+.acc-item{border:1px solid var(--border);border-radius:6px;margin-bottom:6px;overflow:hidden;}
+.acc-h{padding:11px 14px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;background:var(--card-bg);font-size:0.85rem;font-weight:600;color:var(--white);transition:background .18s;}
+.acc-h:hover{background:#1e1e1e;}
+.acc-h.open{background:rgba(184,255,0,0.04);color:var(--lime);}
+.acc-arr{transition:transform .28s;font-size:0.6rem;color:#555;}
+.acc-h.open .acc-arr{transform:rotate(180deg);color:var(--lime);}
+.acc-b{display:none;padding:13px 15px;background:rgba(255,255,255,0.015);font-size:0.83rem;color:#a0a0a8;line-height:1.78;}
+.acc-b.open{display:block;}
+.acc-b ul{padding-left:16px;color:#888;line-height:1.9;}
+.acc-b strong{color:#ddd;}
+
+/* ── TABLE ── */
+.styled-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:0.8rem;}
+.styled-table th{background:rgba(255,255,255,0.05);color:var(--lime);padding:10px 12px;text-align:left;font-family:'Bricolage Grotesque',sans-serif;font-size:0.68rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;border-bottom:1px solid var(--border);}
+.styled-table td{padding:9px 12px;color:#aaa;border-bottom:1px solid rgba(255,255,255,0.04);vertical-align:top;}
+.styled-table tr:hover td{background:rgba(255,255,255,0.02);}
+.styled-table td strong{color:#ddd;}
+
+/* ── STEPS ── */
+.steps{display:flex;flex-direction:column;margin:16px 0;}
+.step-item{display:flex;gap:16px;padding-bottom:22px;}
+.step-item:last-child{padding-bottom:0;}
+.step-left{display:flex;flex-direction:column;align-items:center;}
+.step-dot{width:32px;height:32px;border-radius:50%;background:var(--lime);color:#000;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.78rem;flex-shrink:0;font-family:'Bricolage Grotesque',sans-serif;}
+.step-line{flex:1;width:1px;background:rgba(255,255,255,0.08);margin:6px auto 0;}
+.step-content{padding-top:5px;}
+.step-title{font-family:'Bricolage Grotesque',sans-serif;font-size:0.9rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--lime);margin-bottom:5px;}
+.step-body{font-size:0.82rem;color:#777;line-height:1.7;}
+
+/* ── TIMELINE ── */
+.timeline{margin:16px 0;}
+.tl-item{display:flex;gap:16px;padding-bottom:20px;}
+.tl-item:last-child{padding-bottom:0;}
+.tl-left{display:flex;flex-direction:column;align-items:center;width:62px;flex-shrink:0;}
+.tl-year{font-family:'Bricolage Grotesque',sans-serif;font-size:0.7rem;font-weight:700;color:var(--lime);text-align:center;line-height:1.2;}
+.tl-line{flex:1;width:1px;background:rgba(184,255,0,0.15);margin:5px auto 0;}
+.tl-content{padding-top:2px;}
+.tl-title{font-size:0.86rem;font-weight:600;color:#ccc;margin-bottom:4px;}
+.tl-body{font-size:0.79rem;color:#707070;line-height:1.7;}
+
+/* ── PILLS ── */
+.pill-wrap{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0;}
+.pill{background:#1e1e1e;border:1px solid rgba(255,255,255,0.1);border-radius:100px;padding:5px 13px;font-size:0.75rem;color:#999;font-weight:500;}
+.pill.bright{background:rgba(184,255,0,0.06);color:var(--lime);border-color:rgba(184,255,0,0.3);}
+
+
+
+/* ── BLOCKQUOTE ── */
+.blockquote{border-left:3px solid #3a3a3a;padding:12px 18px;margin:16px 0;background:#181818;border-radius:0 6px 6px 0;}
+.blockquote p{color:#999;font-style:italic;font-size:0.88rem;margin-bottom:6px;}
+.blockquote cite{font-size:0.75rem;color:#666;font-style:normal;}
+
+/* ── PAGE FOOTER BUTTONS ── */
+.pf{display:flex;justify-content:space-between;align-items:center;margin-top:36px;padding-top:20px;border-top:1px solid var(--border);}
+.btn-prev{background:transparent;color:#666;border:1px solid rgba(255,255,255,0.12);border-radius:4px;padding:10px 20px;font-size:0.82rem;letter-spacing:0.04em;text-transform:uppercase;cursor:pointer;transition:.15s;}
+.btn-prev:hover{color:#bbb;border-color:rgba(255,255,255,0.28);}
+
+/* ── ENROL BANNER ── */
+.enrol-banner{background:#fff;color:#000;border-radius:8px;padding:24px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px;margin:20px 0;flex-wrap:wrap;}
+.enrol-banner h3{font-family:'Bricolage Grotesque',sans-serif;font-size:1.05rem;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;}
+.enrol-banner p{font-size:0.8rem;color:#666;margin-top:3px;}
+.enrol-btn{background:#000;color:#fff;border:none;border-radius:4px;padding:11px 26px;font-weight:700;font-size:0.8rem;letter-spacing:0.07em;text-transform:uppercase;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-block;transition:.15s;}
+.enrol-btn:hover{background:#1a1a1a;}
+
+/* ── COMPLETE CARD ── */
+.complete-card{text-align:center;padding:48px 20px;}
+.complete-icon{font-size:3rem;margin-bottom:14px;}
+.complete-card h2{font-family:'Bricolage Grotesque',sans-serif;font-size:2rem;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:10px;}
+.complete-card p{font-size:0.92rem;color:#888;max-width:400px;margin:0 auto 24px;}
+
+/* ── LIME ACCENTS ── */
+.splash-bar{height:100%;background:linear-gradient(90deg,var(--lime-dark),var(--lime));width:0%;animation:loadbar 2s ease forwards;}
+.splash-btn{padding:12px 52px;background:var(--lime);color:#000;font-family:'Inter',sans-serif;font-weight:700;font-size:0.95rem;letter-spacing:0.08em;text-transform:uppercase;border:none;border-radius:4px;cursor:pointer;opacity:0;animation:fadeUp .5s 2.1s ease forwards;margin-top:6px;}
+.splash-btn:hover{background:var(--lime-dark);transform:translateY(-1px);}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--lime-dark),var(--lime));transition:width .5s;}
+.nav-item.active{border-left-color:var(--lime);background:rgba(184,255,0,0.05);color:#e0e0e0;}
+.nav-item.active .nav-num{background:var(--lime);color:#000;}
+h1.ptitle span{color:var(--lime);}
+.btn-next{background:var(--lime);color:#000;border:none;border-radius:4px;padding:10px 28px;font-weight:700;font-size:0.82rem;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;transition:.15s;}
+.btn-next:hover{background:var(--lime-dark);}
+
+/* ── GREEN DONE STATE ── */
+.nav-item.done{color:var(--success);background:rgba(61,186,111,0.07);border-left-color:var(--success)!important;}
+.nav-item.done .nav-num{background:var(--success);color:#fff;}
+.nav-item.done .nav-label{color:#5dd696;}
+
+/* ── QUIZ STYLES ── */
+.quiz-wrap{background:var(--card-bg);border:1px solid rgba(184,255,0,0.2);border-radius:10px;padding:24px;margin:18px 0;}
+.quiz-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.quiz-title{font-family:'Bricolage Grotesque',sans-serif;font-size:0.88rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--lime);}
+.quiz-ctr{font-size:0.7rem;color:var(--grey);background:#222;padding:3px 10px;border-radius:20px;}
+.quiz-prog{height:3px;background:#252525;border-radius:2px;margin-bottom:16px;overflow:hidden;}
+.quiz-prog-fill{height:100%;background:linear-gradient(90deg,var(--lime-dark),var(--lime));transition:width .4s ease;border-radius:2px;}
+.quiz-q{font-size:0.9rem;color:var(--white);margin-bottom:14px;line-height:1.65;font-weight:500;}
+.quiz-opts{display:flex;flex-direction:column;gap:8px;}
+.quiz-opt{padding:11px 14px;background:#1e1e1e;border:1px solid transparent;border-radius:4px;cursor:pointer;font-size:0.84rem;color:#b5b5b5;transition:all .18s;text-align:left;display:flex;align-items:center;gap:11px;}
+.quiz-opt:hover:not(.qd){border-color:rgba(184,255,0,0.35);color:var(--white);}
+.quiz-opt.sel{border-color:var(--lime);color:var(--lime);background:rgba(184,255,0,0.05);}
+.quiz-opt.qc{background:rgba(61,186,111,0.13);border-color:var(--success);color:var(--success);}
+.quiz-opt.qw{background:rgba(224,82,82,0.13);border-color:#e05252;color:#e05252;}
+.quiz-opt.qd{pointer-events:none;cursor:default;}
+.quiz-radio{width:16px;height:16px;border-radius:50%;border:2px solid #555;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .18s;}
+.quiz-opt.sel .quiz-radio{border-color:var(--lime);}
+.quiz-opt.sel .quiz-radio::after{content:'';width:7px;height:7px;border-radius:50%;background:var(--lime);display:block;}
+.quiz-opt.qc .quiz-radio{border-color:var(--success);}
+.quiz-opt.qc .quiz-radio::after{content:'';width:7px;height:7px;border-radius:50%;background:var(--success);display:block;}
+.quiz-opt.qw .quiz-radio{border-color:#e05252;}
+.quiz-opt.qw .quiz-radio::after{content:'';width:7px;height:7px;border-radius:50%;background:#e05252;display:block;}
+.quiz-fb{margin-top:12px;padding:11px 14px;border-radius:6px;font-size:0.84rem;display:none;line-height:1.6;}
+.quiz-fb.show{display:block;}
+.quiz-fb.ok{background:rgba(61,186,111,0.09);border:1px solid rgba(61,186,111,0.28);color:#7ed6a8;}
+.quiz-fb.no{background:rgba(224,82,82,0.09);border:1px solid rgba(224,82,82,0.28);color:#f09090;}
+.quiz-nav{margin-top:16px;display:flex;justify-content:space-between;align-items:center;}
+.score-box{text-align:center;padding:28px;background:rgba(184,255,0,0.04);border:1px solid rgba(184,255,0,0.2);border-radius:10px;margin-top:16px;display:none;}
+.score-box.show{display:block;}
+.score-num{font-family:'Bricolage Grotesque',sans-serif;font-size:3.2rem;font-weight:800;color:var(--lime);}
+.score-lbl{color:var(--grey);font-size:0.8rem;margin-top:2px;}
+.score-msg{font-size:0.86rem;color:#888;margin-top:12px;}
+
+/* ── TOAST ── */
+#toast{position:fixed;bottom:26px;right:26px;background:#1e1e1e;border:1px solid rgba(184,255,0,0.35);border-radius:6px;padding:10px 18px;font-size:0.82rem;color:var(--lime);z-index:9999;transform:translateY(60px);opacity:0;transition:all .3s ease;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,0.5);}
+#toast.show{transform:translateY(0);opacity:1;}
+
+@media(max-width:700px){
+  .content-area{padding:22px 18px;}
+  .sidebar{display:none;}
+  .grey-block-grid,.card-grid{grid-template-columns:1fr 1fr;}
+  .grey-block-grid[style*="repeat(3"]{grid-template-columns:1fr!important;}
+  .grey-block-grid[style*="repeat(2"]{grid-template-columns:1fr 1fr!important;}
+  h1.ptitle{font-size:clamp(1.6rem,7vw,2.4rem);}
+  .enrol-banner{flex-direction:column;gap:14px;}
+  .hb{padding:13px 15px;}
+  #toast{bottom:16px;right:16px;left:16px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ─── SPLASH ─── -->
+<div id="splash">
+  <div class="splash-logo">
+    <img src="https://images.squarespace-cdn.com/content/v1/67ac397ef0c860737d92e428/820e366a-9fe4-4b0c-a883-c22597876445/CTDI+white+on+black+logo.jpg?format=1500w" alt="CTDI Logo">
+  </div>
+  <div class="splash-badge">
+    <div class="w">Introduction to</div>
+    <div class="g">Artificial Intelligence</div>
+  </div>
+  <div class="splash-unit">Canterbury Training &amp; Development Institute</div>
+  <div class="splash-bar-wrap"><div class="splash-bar"></div></div>
+  <button class="splash-btn" onclick="startApp()">Enter Preview &rarr;</button>
+</div>
+
+<!-- ─── APP ─── -->
+<div id="app">
+
+  <div class="topbar">
+    <div class="topbar-logo">
+      <img src="https://images.squarespace-cdn.com/content/v1/67ac397ef0c860737d92e428/820e366a-9fe4-4b0c-a883-c22597876445/CTDI+white+on+black+logo.jpg?format=1500w" alt="CTDI">
+    </div>
+    <div class="topbar-divider"></div>
+    <div class="topbar-title">Introduction to Artificial Intelligence</div>
+    <div class="topbar-right">
+      <div class="prog-wrap"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+      <div class="prog-pct" id="progPct">0%</div>
+    </div>
+  </div>
+
+  <div class="main-layout">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="sb-lbl">Overview</div>
+      <div class="nav-item active" onclick="goTo(0)" id="nav-0"><div class="nav-num">&#8962;</div><div class="nav-label">Welcome &amp; Contents</div></div>
+
+      <div class="sb-lbl">01. What is AI?</div>
+      <div class="nav-item" onclick="goTo(1)" id="nav-1"><div class="nav-num">1</div><div class="nav-label">Defining Artificial Intelligence</div></div>
+      <div class="nav-item" onclick="goTo(2)" id="nav-2"><div class="nav-num">2</div><div class="nav-label">A Brief History of AI</div></div>
+      <div class="nav-item" onclick="goTo(3)" id="nav-3"><div class="nav-num">3</div><div class="nav-label">Types of AI</div></div>
+      <div class="nav-item" onclick="goTo(4)" id="nav-4"><div class="nav-num">4</div><div class="nav-label">How AI Systems Learn</div></div>
+
+      <div class="sb-lbl">02. AI in the Workplace</div>
+      <div class="nav-item" onclick="goTo(5)" id="nav-5"><div class="nav-num">5</div><div class="nav-label">AI Across Industries</div></div>
+      <div class="nav-item" onclick="goTo(6)" id="nav-6"><div class="nav-num">6</div><div class="nav-label">Human &amp; AI Collaboration</div></div>
+      <div class="nav-item" onclick="goTo(7)" id="nav-7"><div class="nav-num">7</div><div class="nav-label">Skills in an AI-Driven World</div></div>
+
+      <div class="sb-lbl">03. Ethics &amp; Responsibility</div>
+      <div class="nav-item" onclick="goTo(8)" id="nav-8"><div class="nav-num">8</div><div class="nav-label">Bias &amp; Fairness</div></div>
+      <div class="nav-item" onclick="goTo(9)" id="nav-9"><div class="nav-num">9</div><div class="nav-label">Privacy &amp; Data</div></div>
+      <div class="nav-item" onclick="goTo(10)" id="nav-10"><div class="nav-num">10</div><div class="nav-label">Responsible AI Use</div></div>
+
+      <div class="sb-lbl">04. AI Tools Today</div>
+      <div class="nav-item" onclick="goTo(11)" id="nav-11"><div class="nav-num">11</div><div class="nav-label">Categories of AI Tools</div></div>
+      <div class="nav-item" onclick="goTo(12)" id="nav-12"><div class="nav-num">12</div><div class="nav-label">Generative AI Explained</div></div>
+      <div class="nav-item" onclick="goTo(13)" id="nav-13"><div class="nav-num">13</div><div class="nav-label">Getting More from AI Tools</div></div>
+
+      <div class="sb-lbl">05. The Future of AI</div>
+      <div class="nav-item" onclick="goTo(14)" id="nav-14"><div class="nav-num">14</div><div class="nav-label">Emerging Trends</div></div>
+      <div class="nav-item" onclick="goTo(15)" id="nav-15"><div class="nav-num">15</div><div class="nav-label">AI &amp; Career Pathways</div></div>
+
+      <div class="sb-lbl">Knowledge Check</div>
+      <div class="nav-item" onclick="goTo(16)" id="nav-16"><div class="nav-num">&#9998;</div><div class="nav-label">Quiz — Test Your Knowledge</div></div>
+
+      <div class="sb-lbl">Wrap Up</div>
+      <div class="nav-item" onclick="goTo(17)" id="nav-17"><div class="nav-num">16</div><div class="nav-label">Key Takeaways &amp; Next Steps</div></div>
+    </div>
+
+    <!-- CONTENT AREA -->
+    <div class="content-area"><div class="content-inner">
+
+<!-- ══════════════════════════════
+     PAGE 0: WELCOME
+══════════════════════════════ -->
+<div class="page active" id="page-0">
+  <div class="eyebrow">Preview &bull; Canterbury Training &amp; Development Institute</div>
+  <h1 class="ptitle">Introduction to<br><span>Artificial Intelligence</span></h1>
+  <div class="intro">Artificial intelligence is reshaping how we live, work, and make decisions — yet most people encounter it daily without a clear picture of what it actually is or how it works. This preview cuts through the hype and the fear in equal measure. You will find plain-language explanations of the key concepts, honest coverage of real-world applications and limitations, and a grounded look at what AI means for your career and your organisation.</div>
+
+  <div class="hb neutral" style="margin-bottom:6px;">
+    <div class="hb-t">About This Resource</div>
+    <p style="font-size:0.84rem;color:#bbb;margin:0;line-height:1.78;">This is a <strong>free introductory overview</strong> — not a formal course. There are no assessments or certificates. It is designed to give you a clear, honest foundation in AI concepts so you can engage more confidently with the tools, conversations, and decisions you will encounter at work. Estimated reading time: <strong>25–35 minutes</strong> at your own pace.</p>
+  </div>
+
+  <div class="sh">What This Preview Covers</div>
+  <div class="grey-block-grid" style="grid-template-columns:repeat(3,1fr);">
+    <div class="gbi tall"><strong>01. What is AI?</strong>Definitions, history, types, and how machines learn</div>
+    <div class="gbi tall"><strong>02. AI in the Workplace</strong>Industry applications, collaboration, and emerging skills</div>
+    <div class="gbi tall"><strong>03. Ethics &amp; Responsibility</strong>Bias, privacy, fairness, and responsible use</div>
+    <div class="gbi tall"><strong>04. AI Tools Today</strong>Tool categories, generative AI, and practical guidance</div>
+    <div class="gbi tall"><strong>05. The Future of AI</strong>Emerging trends and career pathways</div>
+    <div class="gbi tall"><strong>CTDI</strong>Explore our nationally recognised AI qualification</div>
+  </div>
+
+  <div class="sh">Who Is This For?</div>
+  <div class="card-grid">
+    <div class="ic"><div class="ic-icon">👤</div><div class="ic-title">Beginners</div><div class="ic-body">No technical background needed. This preview assumes no prior knowledge of AI.</div></div>
+    <div class="ic"><div class="ic-icon">💼</div><div class="ic-title">Professionals</div><div class="ic-body">Working in any industry and wanting to understand how AI affects your field and role.</div></div>
+    <div class="ic"><div class="ic-icon">🎓</div><div class="ic-title">Students</div><div class="ic-body">Considering further study in AI, data, or technology-related qualifications.</div></div>
+    <div class="ic"><div class="ic-icon">🏢</div><div class="ic-title">Business Owners</div><div class="ic-body">Evaluating how AI tools and strategies can benefit your organisation today.</div></div>
+  </div>
+
+  <div class="pf"><div></div><button class="btn-next" onclick="goTo(1)">Begin Section 1 &rarr;</button></div>
+</div>
+
+<!-- ══════════════════════════════
+     PAGE 1: DEFINING AI
+══════════════════════════════ -->
+<div class="page" id="page-1">
+  <div class="eyebrow">Section 01 &mdash; What is AI?</div>
+  <h1 class="ptitle">1.1 Defining<br><span>Artificial Intelligence</span></h1>
+  <div class="intro">Artificial intelligence refers to the development of computer systems capable of performing tasks that typically require human thinking — such as understanding language, recognising patterns, and making decisions. Crucially, what distinguishes AI from conventional software is its ability to <strong>improve through experience</strong> rather than following a fixed set of hand-written rules.</div>
+
+  <div class="hb light">
+    <div class="hb-t">In Plain Terms</div>
+    <p style="font-size:0.92rem;color:#ddd;margin:0;line-height:1.85;">AI is not magic, and it is not a single technology. It is a collection of techniques that allow computers to <strong>learn from experience, recognise patterns, and make decisions</strong> — tasks that once required a human mind. The term covers everything from a spam filter in your inbox to a system that can write an essay, diagnose a disease, or drive a car.</p>
+  </div>
+
+  <div class="sh">In Simple Terms</div>
+  <p>At its core, AI is about making computers smarter — not by writing rules for every situation, but by giving them the ability to <strong>learn from data and experience</strong>. Just as a child learns to identify objects by seeing many examples, an AI system learns to recognise patterns by processing large amounts of information.</p>
+  <p>The term "artificial intelligence" was coined in the 1950s, but the ambitions behind it go back much further. Today, AI is not a single technology — it is an umbrella term covering a wide range of techniques, tools, and systems.</p>
+
+  <div class="sh">Three Ways AI Is Understood</div>
+  <div class="acc">
+    <div class="acc-item">
+      <div class="acc-h" onclick="toggleAcc(this)">Acting Humanly — The Turing Test Approach <span class="acc-arr">&#9660;</span></div>
+      <div class="acc-b"><p>Alan Turing proposed that a machine could be considered intelligent if it could hold a conversation indistinguishable from a human. This framing focuses on <strong>observable behaviour</strong> rather than internal workings. The Turing Test remains an influential concept in AI philosophy and public discourse.</p></div>
+    </div>
+    <div class="acc-item">
+      <div class="acc-h" onclick="toggleAcc(this)">Thinking Rationally — The Logic-Based Approach <span class="acc-arr">&#9660;</span></div>
+      <div class="acc-b"><p>This approach focuses on building systems that reason logically and correctly, drawing on formal mathematics and rules. Early AI research in the 1960s–80s leaned on this model, producing <strong>expert systems</strong> that applied defined rules to solve specific problems — such as medical diagnosis or engineering decisions.</p></div>
+    </div>
+    <div class="acc-item">
+      <div class="acc-h" onclick="toggleAcc(this)">Acting Rationally — The Rational Agent Approach <span class="acc-arr">&#9660;</span></div>
+      <div class="acc-b"><p>Most modern AI is built on this model. A <strong>rational agent</strong> perceives its environment and takes actions that maximise its chance of achieving a defined goal — regardless of whether it mirrors how humans think. This is the approach behind self-driving cars, recommendation engines, and language models.</p></div>
+    </div>
+  </div>
+
+  <div class="sh">Key Terms to Know</div>
+  <div class="pill-wrap">
+    <span class="pill bright">Algorithm</span><span class="pill bright">Training Data</span><span class="pill bright">Model</span><span class="pill bright">Inference</span><span class="pill bright">Neural Network</span><span class="pill bright">Parameters</span><span class="pill bright">Pattern Recognition</span><span class="pill bright">Output</span>
+  </div>
+  <div class="grey-block">
+    <strong>Algorithm</strong> — A set of instructions a computer follows to solve a problem or produce a result.<br><br>
+    <strong>Training Data</strong> — The information fed to an AI system so it can learn patterns and improve its accuracy over time.<br><br>
+    <strong>Model</strong> — The result of training: a mathematical structure that can receive new inputs and generate outputs based on what it learned.<br><br>
+    <strong>Inference</strong> — The process of using a trained model to make predictions or generate outputs on new, unseen data. Inference is what happens when you use an AI tool day-to-day.<br><br>
+    <strong>Neural Network</strong> — A computing system loosely inspired by the human brain, made up of layers of interconnected nodes. Deep neural networks are the foundation of most modern AI.<br><br>
+    <strong>Parameters</strong> — The internal numerical values a model adjusts during training to improve its accuracy. Large language models can have billions or even trillions of parameters.<br><br>
+    <strong>Pattern Recognition</strong> — The ability of an AI system to identify regularities, structures, or meaningful features in data — such as recognising faces in images or sentiment in text.<br><br>
+    <strong>Output</strong> — The result produced by an AI model in response to an input. This could be text, an image, a classification, a prediction, or any other generated content.
+  </div>
+
+  <div class="sh">Common Misconceptions Worth Clearing Up</div>
+  <div class="acc">
+    <div class="acc-item"><div class="acc-h" onclick="toggleAcc(this)">"AI thinks like a human" <span class="acc-arr">&#9660;</span></div><div class="acc-b"><p>Current AI systems do not think, reason, or understand — they identify and reproduce patterns in data at scale. They have no intentions, beliefs, or awareness. When a chatbot says "I understand your frustration," it is generating a statistically probable response, not experiencing empathy.</p></div></div>
+    <div class="acc-item"><div class="acc-h" onclick="toggleAcc(this)">"AI is always objective" <span class="acc-arr">&#9660;</span></div><div class="acc-b"><p>AI systems reflect the data they were trained on — and that data was produced by humans and human institutions, complete with historical biases and structural inequalities. An AI system can reproduce and even amplify discrimination while appearing entirely neutral.</p></div></div>
+    <div class="acc-item"><div class="acc-h" onclick="toggleAcc(this)">"AI will replace most jobs" <span class="acc-arr">&#9660;</span></div><div class="acc-b"><p>The more accurate picture is that AI will change most jobs — automating specific tasks within roles rather than eliminating roles wholesale. Research consistently shows that AI is more likely to augment human workers than replace them, particularly for roles requiring judgement, relationships, and creative problem-solving.</p></div></div>
+  </div>
+
+  <div class="pf"><button class="btn-prev" onclick="goTo(0)">&larr; Back</button><button class="btn-next" onclick="goTo(2)">Next: A Brief History &rarr;</button></div>
+</div>
+
+<!-- ══════════════════════════════
+     PAGE 2: HISTORY
+══════════════════════════════ -->
+<div class="page" id="page-2">
+  <div class="eyebrow">Section 01 &mdash; What is AI?</div>
+  <h1 class="ptitle">1.2 A Brief<br><span>History of AI</span></h1>
+  <div class="intro">AI did not emerge overnight. It has passed through waves of excitement, setback, and transformation over more than seventy years — shaped by breakthroughs in computing, mathematics, neuroscience, and data availability.</div>
+
+  <div class="sh">Key Milestones</div>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-left"><div class="tl-year">1950s</div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-title">The Birth of AI</div><div class="tl-body">Alan Turing publishes "Computing Machinery and Intelligence," introducing the concept of machine thinking. The term "artificial intelligence" is coined at the Dartmouth Conference in 1956, establishing AI as a formal field of research.</div></div></div>
+    <div class="tl-item"><div class="tl-left"><div class="tl-year">1960–70s</div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-title">Early Optimism &amp; First AI Winter</div><div class="tl-body">Early programs could solve algebra problems and play simple games. Expectations outpaced results, funding dried up, and the field entered its first "AI winter" — a sustained period of reduced interest and investment.</div></div></div>
+    <div class="tl-item"><div class="tl-left"><div class="tl-year">1980s</div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-title">Expert Systems Rise</div><div class="tl-body">Rule-based "expert systems" encoded human expertise into software for domains like medicine, finance, and engineering. Useful but rigid — they struggled whenever problems fell outside their defined rules.</div></div></div>
+    <div class="tl-item"><div class="tl-left"><div class="tl-year">1990–2000s</div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-title">Machine Learning Emerges</div><div class="tl-body">Instead of hand-coding rules, researchers began training systems on data. IBM's Deep Blue defeats chess world champion Garry Kasparov in 1997. Statistical methods and early neural networks gain serious traction in research labs.</div></div></div>
+    <div class="tl-item"><div class="tl-left"><div class="tl-year">2010s</div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-title">The Deep Learning Revolution</div><div class="tl-body">Large datasets and powerful graphics processors allow deep neural networks to achieve landmark results in image recognition, speech processing, and language translation. Voice assistants, recommendation systems, and self-driving vehicles enter everyday life.</div></div></div>
+    <div class="tl-item"><div class="tl-left"><div class="tl-year">2020s</div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-title">Generative AI &amp; Mainstream Adoption</div><div class="tl-body">Large language models and image generators capable of producing human-quality content become accessible to everyday users. AI enters a new phase of broad public engagement — and widespread debate about governance, creativity, and the future of work.</div></div></div>
+  </div>
+
+  <div class="sh">Why AI Winters Happened — And Why This Time Feels Different</div>
+  <div class="grey-block">Previous AI cycles stalled when researchers hit the limits of <strong>computing power</strong>, <strong>available data</strong>, or the <strong>representational power</strong> of their algorithms. The current wave is different in that all three of those constraints have shifted dramatically: processors are vastly more powerful, the internet has produced data at unprecedented scale, and deep learning architectures can model complexity that rule-based systems never could. That does not mean progress will be smooth or linear — but the foundational conditions that ended previous AI winters are now substantially changed.</div>
+
+  <div class="pf"><button class="btn-prev" onclick="goTo(1)">&larr; Back</button><button class="btn-next" onclick="goTo(3)">Next: Types of AI &rarr;</button></div>
+</div>
+
+<!-- ══════════════════════════════
+     PAGE 3: TYPES OF AI
+══════════════════════════════ -->
+<div class="page" id="page-3">
+  <div class="eyebrow">Section 01 &mdash; What is AI?</div>
+  <h1 class="ptitle">1.3 Types<br><span>of AI</span></h1>
+  <div class="intro">Not all AI is the same. Systems vary significantly in their capabilities, scope, and how they process information. Understanding these distinctions helps set realistic expectations about what AI can and cannot do.</div>
+
+  <div class="sh">By Capability</div>
+  <div class="card-grid">
+    <div class="ic"><div class="ic-icon">&#127919;</div><div class="ic-title">Narrow AI</div><div class="ic-body">Designed to perform one specific task extremely well — recognising faces, translating text, or filtering spam. <strong>All AI in use today is narrow AI.</strong></div></div>
+    <div class="ic"><div class="ic-icon">&#129504;</div><div class="ic-title">General AI</div><div class="ic-body">A hypothetical system that can perform any intellectual task a human can. General AI does not yet exist and remains a long-term research ambition.</div></div>
+    <div class="ic"><div class="ic-icon">&#128640;</div><div class="ic-title">Superintelligence</div><div class="ic-body">A theoretical AI surpassing human intelligence in all domains. Largely speculative; discussed primarily in the context of long-term risk and future governance.</div></div>
+  </div>
+
+  <div class="sh">By Function</div>
+  <table class="styled-table">
+    <thead><tr><th>Type</th><th>What It Does</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Reactive Machines</strong></td><td>Responds to inputs with no memory or learning over time</td><td>Chess-playing programs like Deep Blue</td></tr>
+      <tr><td><strong>Limited Memory</strong></td><td>Uses recent historical data to inform current decisions</td><td>Self-driving vehicle sensor processing</td></tr>
+      <tr><td><strong>Theory of Mind</strong></td><td>Understands emotions and intentions (in active development)</td><td>Advanced social robots — early research stage</td></tr>
+      <tr><td><strong>Self-Aware AI</strong></td><td>Conscious, self-reflective systems</td><td>Theoretical — does not currently exist</td></tr>
+    </tbody>
+  </table>
+
+  <div class="sh">By Learning Technique</div>
+  <div class="grey-block-grid">
+    <div class="gbi tall"><strong>Machine Learning</strong>Systems that improve through exposure to data, without explicit programming for every scenario</div>
+    <div class="gbi tall"><strong>Deep Learning</strong>A subset of ML using layered neural networks to model highly complex patterns in data</div>
+    <div class="gbi tall"><strong>Natural Language Processing</strong>Enables machines to understand, interpret, and generate human language</div>
+    <div class="gbi tall"><strong>Computer Vision</strong>Enables machines to extract meaning from images, video, and visual data</div>
+  </div>
+
+  <div class="sh">The Practical Takeaway</div>
+  <div class="hb neutral">
+    <div class="hb-t">What This Means Day-to-Day</div>
+    <p style="font-size:0.86rem;color:#bbb;margin:0 0 9px;line-height:1.78;">Every AI tool you encounter today — regardless of how capable or human-like it seems — is narrow AI. It is very good at one type of task and brittle outside that domain. A language model that writes beautifully cannot perceive the physical world. A computer vision system that detects cancer in scans cannot hold a conversation.</p>
+    <p style="font-size:0.86rem;color:#bbb;margin:0;line-height:1.78;">Understanding this helps you set realistic expectations, spot when a tool is being used outside its competency, and resist the tendency to either over-trust or over-dismiss AI systems based on one impressive (or one poor) performance.</p>
+  </div>
+
+  <div class="pf"><button class="btn-prev" onclick="goTo(2)">&larr; Back</button><button class="btn-next" onclick="goTo(4)">Next: How AI Learns &rarr;</button></div>
+</div>
+
+<!-- ══════════════════════════════
+     PAGE 4: HOW AI LEARNS
+══════════════════════════════ -->
+<div class="page" id="page-4">
+  <div class="eyebrow">Section 01 &mdash; What is AI?</div>
+  <h1 class="ptitle">1.4 How AI<br><span>Systems Learn</span></h1>
+  <div class="intro">Rather than following fixed rules, most modern AI systems improve by processing large amounts of data and adjusting their internal settings — in a process called training — to produce increasingly accurate results.</div>
+
+  <div class="blockquote">
+    <p>Think of how a child learns to recognise dogs. Nobody gives them an exhaustive list of rules — "four legs, fur, barks." Instead, they see hundreds of examples over time: big dogs, small dogs, fluffy and short-haired, moving and still. Their brain gradually builds an internal model. Show them an animal they have never seen before and they can usually say whether it is a dog. AI training works on the same principle — at vastly larger scale.</p>
+    <cite>— Common analogy in ML education</cite>
+  </div>
+
+  <div class="sh">The Training Process</div>
+  <div class="steps">
+    <div class="step-item"><div class="step-left"><div class="step-dot">1</div><div class="step-line"></div></div><div class="step-content"><div class="step-title">Data Collection</div><div class="step-body">Large datasets are gathered — text, images, numbers, audio, or combinations. The quality and diversity of this data directly shapes the system's performance and the fairness of its outputs.</div></div></div>
+    <div class="step-item"><div class="step-left"><div class="step-dot">2</div><div class="step-line"></div></div><div class="step-content"><div class="step-title">Data Preparation</div><div class="step-body">Raw data is cleaned, structured, and in many cases manually labelled. For supervised learning, humans tag examples — for instance, marking which emails are spam — so the model has ground-truth answers to learn from.</div></div></div>
+    <div class="step-item"><div class="step-left"><div class="step-dot">3</div><div class="step-line"></div></div><div class="step-content"><div class="step-title">Model Training</div><div class="step-body">The algorithm processes the data, makes predictions, compares them to correct answers, and adjusts its internal parameters to reduce errors. This cycle repeats millions or billions of times.</div></div></div>
+    <div class="step-item"><div class="step-left"><div class="step-dot">4</div><div class="step-line"></div></div><div class="step-content"><div class="step-title">Evaluation &amp; Testing</div><div class="step-body">The trained model is tested on data it has never encountered before, to verify that it generalises correctly — rather than simply memorising training examples.</div></div></div>
+    <div class="step-item"><div class="step-left"><div class="step-dot">5</div><div class="step-line"></div></div><div class="step-content"><div class="step-title">Deployment &amp; Monitoring</div><div class="step-body">Once satisfactory, the model is deployed in real-world conditions. It continues to be monitored, retrained, and updated as new data arrives and the environment changes.</div></div></div>
+  </div>
+
+  <div class="sh">Three Core Learning Approaches</div>
+  <div class="card-grid">
+    <div class="ic"><div class="ic-icon">&#127991;&#65039;</div><div class="ic-title">Supervised</div><div class="ic-body">Learns from labelled examples. Given inputs and correct outputs, it learns to map one to the other. Used in spam filters, fraud detection, and image classification.</div></div>
+    <div class="ic"><div class="ic-icon">&#128269;</div><div class="ic-title">Unsupervised</div><div class="ic-body">Finds patterns in unlabelled data. Groups similar items together without being told what to look for. Used in customer segmentation and anomaly detection.</div></div>
+    <div class="ic"><div class="ic-icon">&#127918;</div><div class="ic-title">Reinforcement</div><div class="ic-body">Learns through trial and error — receiving rewards for correct actions and penalties for mistakes. Used in game-playing AI, robotics, and recommendation systems.</div></div>
+  </div>
+
+  <div class="sh">One Important Caveat — Overfitting</div>
+  <div class="grey-block">A model that has been trained too narrowly on its training data can perform brilliantly in testing — and poorly in the real world. This is called <strong>overfitting</strong>: the model has essentially memorised the training examples rather than learning a general principle. It is one reason why rigorous testing on unseen data, ongoing monitoring after deployment, and human oversight of AI systems remain essential — not optional extras.</div>
+
+  <div class="pf"><button class="btn-prev" onclick="goTo(3)">&larr; Back</button><button class="btn-next" onclick="goTo(5)">Begin Section 2 &rarr;</button></div>
+</div>
+
+<!-- ══════════════════════════════
+     PAGE 5: AI ACROSS INDUSTRIES
+══════════════════════════════ -->
+<div class="page" id="page-5">
+  <div class="eyebrow">Section 02 &mdash; AI in the Workplace</div>
+  <h1 class="ptitle">2.1 AI Across<br><span>Industries</span></h1>
+  <div class="intro">AI is not confined to the technology sector. It is actively being applied across virtually every industry in Australia and globally — from healthcare and agriculture to finance, education, and the creative arts.</div>
+
+  <div class="grey-block-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:20px;">
+    <div class="gbi tall"><strong>77%</strong>of devices globally use AI in some form — from smartphones to industrial sensors</div>
+    <div class="gbi tall"><strong>$4.4 trillion</strong>potential value AI could add to the global economy annually, per McKinsey estimates</div>
+    <div class="gbi tall"><strong>Every sector</strong>Agriculture, healthcare, finance, education, logistics — no industry is untouched</div>
+  </div>
+
+  <div class="sh">Industry Snapshot</div>
+  <div class="card-grid">
+    <div class="ic"><div class="ic-icon">&#127973;</div><div class="ic-title">Healthcare</div><div class="ic-body">AI assists in diagnosing conditions from medical images, predicting patient deterioration, and accelerating drug discovery. Australian hospitals are trialling AI triage and clinical documentation tools.</div></div>
+    <div class="ic"><div class="ic-icon">&#128200;</div><div class="ic-title">Finance</div><div class="ic-body">Used for fraud detection, credit scoring, algorithmic trading, and personalised financial guidance. Australian banks are among the most active AI adopters in the Asia-Pacific region.</div></div>
+    <div class="ic"><div class="ic-icon">&#127806;</div><div class="ic-title">Agriculture</div><div class="ic-body">Precision farming tools use AI to monitor crop health via satellite imagery, optimise irrigation, and forecast yields. Particularly relevant to Australia's large-scale grain and livestock sectors.</div></div>
+    <div class="ic"><div class="ic-icon">&#128218;</div><div class="ic-title">Education</div><div class="ic-body">Adaptive learning platforms tailor content to individual student needs. Australian universities and RTOs are navigating the implications of AI for assessment integrity and personalised learning.</div></div>
+    <div class="ic"><div class="ic-icon">&#127959;&#65039;</div><div class="ic-title">Construction</div><div class="ic-body">AI-powered tools assist with project scheduling, safety monitoring through computer vision, and predictive equipment maintenance — reducing both costs and on-site incidents.</div></div>
+    <div class="ic"><div class="ic-icon">&#128722;</div><div class="ic-title">Retail &amp; Logistics</div><div class="ic-body">Demand forecasting, inventory optimisation, personalised recommendations, and last-mile delivery routing are all increasingly AI-driven across Australian retailers and logistics providers.</div></div>
+  </div>
+
+  <div class="sh">Automation vs. Augmentation</div>
+  <div class="grey-block">
+    <strong>Automation</strong> — AI fully takes over a task previously done by humans, such as automated invoice processing, chatbots handling routine enquiries, or document classification systems that replace manual filing.<br><br>
+    <strong>Augmentation</strong> — AI enhances human capability without replacing the person. A doctor using AI diagnostic support still makes the diagnosis. A lawyer using AI contract review still advises the client. A teacher using AI-generated feedback still knows their student.<br><br>
+    Most current AI deployment is augmentation, not wholesale replacement. Organisations that rush to automate without understanding where human judgement adds irreplaceable value typically find they have created new risks rather than eliminated old ones.
+  </div>
+
+  <div class="pf"><button class="btn-prev" onclick="goTo(4)">&larr; Back</button><button class="btn-next" onclick="goTo(6)">Next: Human &amp; AI Collaboration &rarr;</button></div>
+</div>
+
+<!-- ══════════════════════════════
+     PAGE 6: COLLABORATION
+══════════════════════════════ -->
+<div class="page" id="page-6">
+  <div class="eyebrow">Section 02 &mdash; AI in the Workplace</div>
+  <h1 class="ptitle">2.2 Human &amp;<br><span>AI Collaboration</span></h1>
+  <div class="intro">The most productive application of AI in any workplace is not replacement — it is partnership. Understanding where humans remain essential, and where AI adds the most value, is itself a critical professional skill.</div>
+
+  <div class="sh">What AI Does Well</div>
+  <div class="grey-block-grid">
+    <div class="gbi">Processing large volumes of data rapidly</div>
+    <div class="gbi">Identifying patterns invisible to the human eye</div>
+    <div class="gbi">Performing repetitive tasks without fatigue</div>
+    <div class="gbi">Operating across multiple channels simultaneously</div>
+  </div>
+
+  <div class="sh">Where Humans Remain Essential</div>
+  <div class="grey-block-grid">
+    <div class="gbi">Ethical judgement and moral reasoning</div>
+    <div class="gbi">Empathy, trust, and interpersonal connection</div>
+    <div class="gbi">Creative and strategic thinking in novel situations</div>
+    <div class="gbi">Accountability and responsibility for decisions</div>
+  </div>
+
+  <div class="sh">The Collaboration Mindset</div>
+  <p>Rather than asking <em>"Will AI replace my job?"</em> the more useful question is <em>"How can I work alongside AI to do my job better?"</em> Professionals who understand AI's genuine capabilities — and its very real limitations — are significantly better positioned in any modern workforce.</p>
+
+  <div class="blockquote">
+    <p>The most counterproductive way to think about AI in the workplace is as a threat. The most useful way is as a capable colleague with specific strengths and well-documented blind spots.</p>
+    <cite>— Common framing in AI workforce research</cite>
+  </div>
+
+  <div class="sh">Collaboration in Practice</div>
+  <div class="acc">
+    <div class="acc-item"><div class="acc-h" onclick="toggleAcc(this)">A Radiologist Using AI Diagnostic Support <span class="acc-arr">&#9660;</span></div><div class="acc-b"><p>An AI system scans thousands of medical images per day, flagging anomalies that may indicate early-stage disease. The radiologist reviews flagged cases, applies clinical context, and makes the final diagnosis. <strong>The AI increases throughput and catches subtle signals; the clinician provides judgement, experience, and accountability.</strong> Neither works as effectively alone.</p></div></div>
+    <div class="acc-item"><div class="acc-h" onclick="toggleAcc(this)">A Teacher Using AI Feedback Tools <span class="acc-arr">&#9660;</span></div><div class="acc-b"><p>A teacher uses an AI tool to generate initial feedback on student writing — identifying structural issues, unclear arguments, and grammar patterns across a full class set overnight. The teacher reviews the AI's suggestions, applies knowledge of each student's context and learning journey, and personalises their response. <strong>The AI handles scale and consistency; the teacher provides context, relationships, and the kind of encouragement that changes a student's trajectory.</strong></p></div></div>
+    <div class="acc-item"><div class="acc-h" onclick="toggleAcc(this)">A Content Marketer Using a Writing Assistant <span class="acc-arr">&#9660;</span></div><div class="acc-b"><p>A marketer uses a generative AI tool to produce first drafts of social posts and email copy. They then edit for brand voice, factual accuracy, and strategic relevance. <strong>The AI handles volume and speed; the human handles quality, strategy, and creative direction.</strong></p></div></div>
+    <div class="acc-item"><div class="acc-h" onclick="toggleAcc(this)">A Financial Analyst Using Predictive Models <span class="acc-arr">&#9660;</span></div><div class="acc-b"><p>An AI system processes thousands of data points to surface anomalies and forecasts. The analyst interprets these outputs in business context, identifies when assumptions may be incorrect, and communicates findings to stakeholders. <strong>The AI processes at scale; the human exercises judgement and navigates organisational complexity.</strong></p></div></div>
+  </div>
+
+  <div class="sh">What AI Still Cannot Do Well</div>
+  <div class="grey-block-grid">
+    <div class="gbi tall"><strong>Handle genuine novelty</strong>AI performs well in situations that resemble its training data. Truly novel problems — without precedent in the data — expose its limits quickly</div>
+    <div class="gbi tall"><strong>Know when it is wrong</strong>AI systems lack self-awareness about their own uncertainty. They can be confidently incorrect — which is more dangerous than obvious failure</div>
+    <div class="gbi tall"><strong>Carry responsibility</strong>When an AI decision causes harm, there is no AI to hold accountable. Responsibility always flows back to the humans and organisations who deployed and acted on it</div>
+    <div class="gbi tall"><strong>Navigate human complexity</strong>Grief, cultural nuance, power dynamics, unspoken context — the texture of human situations that professionals navigate daily remains largely beyond current AI systems</div>
+  </div>
+
+  <div class="pf"><button class="btn-prev" onclick="goTo(5)">&larr; Back</button><button class="btn-next" onclick="goTo(7)">Next: Skills for an AI World &rarr;</button></div>
+</div>
+
+<!-- ══════════════════════════════
+     PAGE 7: SKILLS
+══════════════════════════════ -->
+<div class="page" id="page-7">
+  <div class="eyebrow">Section 02 &mdash; AI in the Workplace</div>
+  <h1 class="ptitle">2.3 Skills in an<br><span>AI-Driven World</span></h1>
+  <div class="intro">The rise of AI changes which skills are most valuable in the workforce — but it does not eliminate the need for human capability. In many cases, distinctly human skills become more important, not less.</div>
+
+  <div class="sh">Skills That Increase in Value</div>
+  <div class="card-grid">
+    <div class="ic"><div class="ic-icon">&#129513;</div><div class="ic-title">Critical Thinking</div><div class="ic-body">Evaluating AI-generated outputs for accuracy, bias, and appropriateness before acting on or sharing them.</div></div>
+    <div class="ic"><div class="ic-icon">&#128483;&#65039;</div><div class="ic-title">Communication</div><div class="ic-body">Translating complex AI insights into clear, human-centred decisions and messages that others can act on.</div></div>
+    <div class="ic"><div class="ic-icon">&#129309;</div><div class="ic-title">Collaboration</div><div class="ic-body">Working effectively across teams where workflows increasingly involve both human contributors and AI systems.</div></div>
+    <div class="ic"><div class="ic-icon">&#128260;</div><div class="ic-title">Adaptability</div><div class="ic-body">Embracing continuous learning as AI tools and professional expectations evolve — staying current rather than static.</div></div>
+  </div>
+
+  <div class="sh">New Skills to Build</div>
+  <div class="grey-block">
+    <ul>
+      <li><strong>AI Literacy</strong> — Understanding what AI is, how it works conceptually, and where it applies in your specific domain or role</li>
+      <li><strong>Prompt Engineering</strong> — Knowing how to frame questions and instructions to get high-quality, useful outputs from AI tools</li>
+      <li><strong>Data Interpretation</strong> — Reading and questioning AI-generated insights with appropriate scepticism and contextual judgement</li>
+      <li><strong>Ethical Awareness</strong> — Recognising when AI outputs may be biased, unfair, or inappropriate for a given situation</li>
+      <li><strong>Process Redesign</strong> — Identifying which tasks in your workflow are strong candidates for AI assistance or automation</li>
+    </ul>
+  </div>
+
+  <div class="sh">Where to Start Building These Skills</div>
+  <div class="hb neutral">
+    <div class="hb-t">A Practical Approach</div>
+    <p style="font-size:0.84rem;color:#bbb;margin:0 0 10px;line-height:1.78;">You do not need a formal course to begin. The most effective way to build AI literacy is through deliberate, reflective practice — using tools with a critical eye rather than passive acceptance of outputs.</p>
+    <p style="font-size:0.84rem;color:#bbb;margin:0;line-height:1.78;"><strong>Start small:</strong> Pick one task you do regularly and try completing it with an AI tool. Notice what it does well, where it fails, and what you had to add or correct. That reflective habit — more than any amount of reading — is what builds genuine capability.</p>
+  </div>
+
+  <div class="pf"><button class="btn-prev" onclick="goTo(6)">&larr; Back</button><button class="btn-next" onclick="goTo(8)">Begin Section 3 &rarr;</button></div>
+</div>
+
+<!-- ══════════════════════════════
+     PAGE 8: BIAS & FAIRNESS
+══════════════════════════════ -->
+<div class="page" id="page-8">
+  <div class="eyebrow">Section 03 &mdash; Ethics &amp; Responsibility</div>
+  <h1 class="ptitle">3.1 Bias<br><span>&amp; Fairness</span></h1>
+  <div class="intro">AI systems are only as fair as the data they learn from and the people who design them. Algorithmic bias is one of the most significant challenges in AI today — and understanding it matters for anyone who uses, builds, or is affected by these systems.</div>
+
+  <div class="sh">What Is Algorithmic Bias?</div>
+  <p>Bias in AI refers to systematic errors in outputs that produce unfair outcomes for particular groups. It emerges when training data, design choices, or deployment context reflect existing social inequities, incomplete samples, or flawed assumptions.</p>
+  <p><strong>Bias is not always intentional.</strong> It can arise invisibly from historical data, poor representation, or decisions made by developers who had no discriminatory intent.</p>
+
+  <div class="sh">Where Bias Comes From</div>
+  <div class="steps">
+    <div class="step-item"><div class="step-left"><div class="step-dot">A</div><div class="step-line"></div></div><div class="step-content"><div class="step-title">Historical Bias</div><div class="step-body">When training data reflects past discrimination — such as hiring records that underrepresent women in senior positions — the AI learns and perpetuates those patterns. The system does not question its data; it learns from it.</div></div></div>
+    <div class="step-item"><div class="step-left"><div class="step-dot">B</div><div class="step-line"></div></div><div class="step-content"><div class="step-title">Representation Bias</div><div class="step-body">When certain groups are underrepresented in training data, the model performs poorly for those groups. Facial recognition systems trained primarily on lighter-skinned faces have shown significantly higher error rates for darker skin tones.</div></div></div>
+    <div class="step-item"><div class="step-left"><div class="step-dot">C</div><div class="step-line"></div></div><div class="step-content"><div class="step-title">Measurement Bias</div><div class="step-body">When a model uses a proxy metric for the thing it actually needs to measure — for example, using postcode as a signal in credit decisions — this encodes geographic and socioeconomic discrimination into the system.</div></div></div>
+  </div>
+
+  <div class="sh">Why It Matters</div>
+  <div class="card-grid">
+    <div class="ic"><div class="ic-icon">&#9878;&#65039;</div><div class="ic-title">Legal Risk</div><div class="ic-body">Biased AI decisions in hiring, lending, or healthcare may violate Australian anti-discrimination law and international regulations.</div></div>
+    <div class="ic"><div class="ic-icon">&#127963;&#65039;</div><div class="ic-title">Reputational Harm</div><div class="ic-body">Publicly visible AI bias failures have caused serious and lasting damage to the organisations responsible for deploying them.</div></div>
+    <div class="ic"><div class="ic-icon">&#127760;</div><div class="ic-title">Social Impact</div><div class="ic-body">At scale, biased AI can reinforce and amplify existing inequality across communities — affecting employment, healthcare, credit access, and justice.</div></div>
+  </div>
+
+  <div class="sh">A Closer Look — Bias in Hiring Tools</div>
+  <div class="blockquote">
+    <p>AI-powered résumé screening tools trained on historical hiring data have repeatedly been found to penalise candidates from underrepresented groups — not through explicit discrimination, but by learning that previous hires looked a certain way and treating that pattern as a proxy for quality. Several large technology companies have quietly discontinued such tools after internal audits identified these effects.</p>
+    <cite>— Documented pattern across multiple AI hiring tool evaluations</cite>
+  </div>
+  <p>In Australia, the use of AI in employment decisions is attracting increasing scrutiny from the Fair Work Commission and the Australian Human Rights Commission, with guidance on algorithmic accountability in recruitment expected to develop alongside broader AI regulation.</p>
+
+  <div class="sh">What You Can Do</div>
+  <div class="grey-block">
+    <ul>
+      <li>When using AI-assisted tools in decisions that affect people, ask: <strong>what data was this trained on, and whose perspective does it reflect?</strong></li>
+      <li>Do not treat an AI output as a neutral or objective result — it inherits the assumptions and limitations of its training data</li>
+      <li>For high-stakes decisions (hiring, credit, healthcare, justice), ensure meaningful human review is part of the process</li>
+      <li>If you observe patterns in AI outputs that seem systematically skewed toward or against particular groups, raise them — that is not normal variance, it is a signal worth investigating</li>
+    </ul>
+  </div>
+
+  <div class="pf"><button class="btn-prev" onclick="goTo(7)">&larr; Back</button><button class="btn-next" onclick="goTo(9)">Next: Privacy &amp; Data &rarr;</button></div>
+</div>
+
+<!-- ══════════════════════════════
+     PAGE 9: PRIVACY & DATA
+══════════════════════════════ -->
+<div class="page" id="page-9">
+  <div class="eyebrow">Section 03 &mdash; Ethics &amp; Responsibility</div>
+  <h1 class="ptitle">3.2 Privacy<br><span>&amp; Data</span></h1>
+  <div class="intro">AI runs on data — and a large proportion of that data is personal. Understanding how AI systems collect, store, and use personal information is essential for informed digital citizenship and responsible professional practice.</div>
+
+  <div class="sh">How AI Systems Use Personal Data</div>
+  <div class="grey-block-grid">
+    <div class="gbi tall"><strong>Training Data</strong>Your past behaviour and interactions may form part of the dataset used to train AI systems you never directly encounter</div>
+    <div class="gbi tall"><strong>Live Inputs</strong>When you use an AI tool, your queries and inputs may be logged, stored, and used to improve future model versions</div>
+    <div class="gbi tall"><strong>Inference &amp; Profiling</strong>AI can infer sensitive attributes — health status, financial situation, political views — from seemingly unrelated data points</div>
+    <div class="gbi tall"><strong>Third-Party Sharing</strong>Data collected by one service is sometimes shared with or sold to third parties, often without clear user visibility</div>
+  </div>
+
+  <div class="sh">The Australian Privacy Framework</div>
+  <p>In Australia, the <strong>Privacy Act 1988</strong> and the <strong>Australian Privacy Principles (APPs)</strong> form the primary legal framework for how organisations must handle personal information. Core obligations include being transparent about data collection, limiting use to stated purposes, and maintaining appropriate data security.</p>
+  <p>The Australian Government has also released an <strong>AI Ethics Framework</strong> to guide responsible AI deployment across industry and government, built around principles including transparency, fairness, and human accountability. In 2024, the Government released voluntary <strong>AI Safety Standards</strong> — and mandatory regulation for high-risk AI applications is actively under development, bringing Australia closer in line with the EU's binding AI governance approach.</p>
+
+  <div class="sh">Questions to Ask Before Using an AI Tool</div>
+  <div class="acc">
+    <div class="acc-item"><div class="acc-h" onclick="toggleAcc(this)">As an individual user <span class="acc-arr">&#9660;</span></div><div class="acc-b"><ul><li>What data does this tool collect from my inputs?</li><li>Is my data used to train future versions of the model?</li><li>Who owns the outputs I create using this tool?</li><li>Is this tool compliant with relevant privacy legislation?</li><li>What happens to my data if I stop using the service?</li></ul></div></div>
+    <div class="acc-item"><div class="acc-h" onclick="toggleAcc(this)">As a professional or organisation <span class="acc-arr">&#9660;</span></div><div class="acc-b"><ul><li>Do we have a clear policy on which AI tools staff are permitted to use?</li><li>Have we ensured staff do not enter confidential client data into unapproved platforms?</li><li>Have we conducted a privacy impact assessment before deploying AI systems?</li><li>Is there appropriate human oversight of AI-assisted decisions affecting individuals?</li></ul></div></div>
+  </div>
+
+  <div class="sh">Three Things You Can Do Right Now</div>
+  <div class="steps">
+    <div class="step-item"><div class="step-left"><div class="step-dot">1</div><div class="step-line"></div></div><div class="step-content"><div class="step-title">Check Your AI Tool's Privacy Settings</div><div class="step-body">Most major AI tools (ChatGPT, Gemini, Claude, Copilot) have a settings page where you can opt out of having your conversations used for training. Spend two minutes finding and reviewing that option for any tools you use regularly.</div></div></div>
+    <div class="step-item"><div class="step-left"><div class="step-dot">2</div><div class="step-line"></div></div><div class="step-content"><div class="step-title">Treat AI Inputs Like Email</div><div class="step-body">A useful rule of thumb: if you would not write it in an email to a stranger, do not type it into an AI tool without checking the privacy terms first. This simple habit prevents the most common privacy mistakes.</div></div></div>
+    <div class="step-item"><div class="step-left"><div class="step-dot">3</div><div class="step-line"></div></div><div class="step-content"><div class="step-title">Ask About Your Organisation's AI Policy</div><div class="step-body">If your organisation does not yet have a formal AI tool policy, raising the question is itself a contribution. Many data breaches involving AI tools happen simply because no one thought to ask.</div></div></div>
+  </div>
+
+  <div class="pf"><button class="btn-prev" onclick="goTo(8)">&larr; Back</button><button class="btn-next" onclick="goTo(10)">Next: Responsible AI Use &rarr;</button></div>
+</div>
+
+<!-- ══════════════════════════════
+     PAGE 10: RESPONSIBLE AI
+══════════════════════════════ -->
+<div class="page" id="page-10">
+  <div class="eyebrow">Section 03 &mdash; Ethics &amp; Responsibility</div>
+  <h1 class="ptitle">3.3 Responsible<br><span>AI Use</span></h1>
+  <div class="intro">Using AI responsibly is not simply about following rules. It is a professional mindset. As AI tools become embedded in everyday work, everyone who uses them has a role to play in ensuring they are used thoughtfully and safely.</div>
+
+  <div class="sh">Core Principles</div>
+  <div class="card-grid">
+    <div class="ic"><div class="ic-icon">&#128269;</div><div class="ic-title">Transparency</div><div class="ic-body">Be clear when AI has contributed to a piece of work, a decision, or a published output — especially when it matters to those affected.</div></div>
+    <div class="ic"><div class="ic-icon">&#10003;</div><div class="ic-title">Accuracy</div><div class="ic-body">Always verify AI-generated information before acting on it or sharing it. Confident-sounding outputs are not the same as correct ones.</div></div>
+    <div class="ic"><div class="ic-icon">&#128737;&#65039;</div><div class="ic-title">Safety</div><div class="ic-body">Do not use AI in ways that could cause harm — to individuals, groups, or organisations. Know the limits of the tools you use.</div></div>
+    <div class="ic"><div class="ic-icon">&#128065;&#65039;</div><div class="ic-title">Human Oversight</div><div class="ic-body">Maintain human judgement and accountability for consequential decisions, even where AI is part of the process.</div></div>
+  </div>
+
+  <div class="sh">A Simple Responsible Use Checklist</div>
+  <p>Before using an AI tool professionally — particularly one that will influence a decision or a published output — it is worth running through these questions honestly.</p>
+  <div class="grey-block">
+    <ul>
+      <li>I understand what this AI tool is designed to do, and where it is known to be unreliable</li>
+      <li>I have confirmed that using this tool is consistent with my organisation's AI or IT policies</li>
+      <li>I have not entered confidential, client, or sensitive personal information without appropriate authorisation</li>
+      <li>I have verified the accuracy of AI-generated content before using, publishing, or distributing it</li>
+      <li>I have considered whether the output could disadvantage, misrepresent, or cause harm to any individual or group</li>
+      <li>I am prepared to take personal and professional accountability for any decision informed by this output</li>
+    </ul>
+  </div>
+
+  <div class="sh">If Your Organisation Doesn't Have an AI Policy Yet</div>
+  <div class="hb neutral">
+    <div class="hb-t">A Growing Gap</div>
+    <p style="font-size:0.86rem;color:#bbb;margin:0;line-height:1.78;">Many Australian organisations are still developing formal AI governance frameworks. In the meantime, a practical default is to treat AI-assisted work with the same care as any other professional output: verify it, take responsibility for it, and be transparent about how it was produced.</p>
+  </div>
+
+  <div class="pf"><button class="btn-prev" onclick="goTo(9)">&larr; Back</button><button class="btn-next" onclick="goTo(11)">Begin Section 4 &rarr;</button></div>
+</div>
+
+<!-- ══════════════════════════════
+     PAGE 11: TOOL CATEGORIES
+══════════════════════════════ -->
+<div class="page" id="page-11">
+  <div class="eyebrow">Section 04 &mdash; AI Tools Today</div>
+  <h1 class="ptitle">4.1 Categories<br><span>of AI Tools</span></h1>
+  <div class="intro">The landscape of AI tools available today is vast and expanding rapidly. Knowing how to categorise them helps you evaluate which tools are appropriate for which tasks — and which to approach with caution.</div>
+
+  <div class="sh">Main Tool Categories</div>
+  <div class="card-grid">
+    <div class="ic"><div class="ic-icon">&#9997;&#65039;</div><div class="ic-title">Generative Text</div><div class="ic-body">Create written content — emails, reports, code, summaries, and translations — from natural language prompts. <em>Examples: ChatGPT, Claude, Gemini, Copilot.</em></div></div>
+    <div class="ic"><div class="ic-icon">&#128444;&#65039;</div><div class="ic-title">Generative Image</div><div class="ic-body">Produce images, illustrations, and design concepts from text descriptions. Used in marketing, design, and content production. <em>Examples: Midjourney, DALL·E, Adobe Firefly.</em></div></div>
+    <div class="ic"><div class="ic-icon">&#128202;</div><div class="ic-title">Analytical AI</div><div class="ic-body">Process data to surface insights, trends, forecasts, and anomalies. Used across business intelligence, finance, and operations. <em>Examples: Microsoft Fabric, Tableau AI, Salesforce Einstein.</em></div></div>
+    <div class="ic"><div class="ic-icon">&#127897;&#65039;</div><div class="ic-title">Speech &amp; Audio</div><div class="ic-body">Transcribe speech, translate spoken language, generate voiceovers, or identify audio patterns. Used in meetings, accessibility, and media. <em>Examples: Whisper, Otter.ai, ElevenLabs.</em></div></div>
+    <div class="ic"><div class="ic-icon">&#129302;</div><div class="ic-title">Automation &amp; Agents</div><div class="ic-body">AI that can perform multi-step tasks autonomously — browsing, filling forms, sending messages, and managing workflows on your behalf. <em>Examples: Zapier AI, Make, Microsoft Copilot Studio.</em></div></div>
+    <div class="ic"><div class="ic-icon">&#129516;</div><div class="ic-title">Specialised AI</div><div class="ic-body">Domain-specific tools built for healthcare, legal, scientific research, and other professional fields with unique data and compliance requirements. <em>Examples: Harvey (legal), Suki (healthcare), Elicit (research).</em></div></div>
+  </div>
+
+  <div class="hb neutral">
+    <div class="hb-t">Free Access vs. Professional Tiers</div>
+    <p style="font-size:0.84rem;color:#bbb;margin:0;line-height:1.78;">Most major AI tools offer a free tier suitable for exploration and personal use. Paid plans typically unlock higher usage limits, more capable model versions, data privacy guarantees, and enterprise compliance features. For professional or organisational use — especially where sensitive data is involved — reviewing the paid tier's privacy terms before committing is strongly recommended.</p>
+  </div>
+
+  <div class="sh">Evaluating a Tool for Professional Use</div>
+  <div class="grey-block">When assessing any AI tool, consider four dimensions: <strong>Accuracy</strong> — does it produce reliable outputs in your domain? <strong>Privacy</strong> — where does your data go, and how is it used? <strong>Integration</strong> — does it fit your existing workflow and systems? <strong>Accountability</strong> — who is responsible when it produces incorrect or harmful results?</div>
+
+  <div class="pf"><button class="btn-prev" onclick="goTo(10)">&larr; Back</button><button class="btn-next" onclick="goTo(12)">Next: Generative AI Explained &rarr;</button></div>
+</div>
+
+<!-- ══════════════════════════════
+     PAGE 12: GENERATIVE AI
+══════════════════════════════ -->
+<div class="page" id="page-12">
+  <div class="eyebrow">Section 04 &mdash; AI Tools Today</div>
+  <h1 class="ptitle">4.2 Generative AI<br><span>Explained</span></h1>
+  <div class="intro">Generative AI is the technology behind tools that create new content — text, images, audio, code, and video — in response to a prompt. It has become the most visible and widely adopted form of AI in everyday life.</div>
+
+  <div class="hb neutral" style="margin-bottom:20px;">
+    <div class="hb-t">The Core Idea</div>
+    <p style="font-size:0.88rem;color:#bbb;margin:0;line-height:1.85;">Generative AI works by learning statistical patterns across billions of examples — then using those patterns to produce new content that is consistent with what it has seen. It does not retrieve stored answers; it <strong>generates a plausible response</strong> based on the probability of words, pixels, or tokens following one another. This is why outputs can be impressive and wrong at the same time.</p>
+  </div>
+
+  <div class="sh">How It Works</div>
+  <p>Most generative text tools are built on <strong>Large Language Models (LLMs)</strong> — systems trained on enormous quantities of text to predict and generate statistically plausible sequences of words. They do not "understand" in the human sense; they model patterns in language at extraordinary scale.</p>
+  <p>Image generation tools use different architectures — such as <strong>diffusion models</strong> — that learn statistical relationships between text descriptions and visual features across millions of image-caption pairs.</p>
+  <p>A key implication of how these systems work: <strong>they have no internal fact-checker</strong>. An LLM does not know whether a sentence it generates is true — it only knows that a sentence of that form is statistically coherent given its training data. This is the root cause of "hallucination," where AI produces confident, well-written, and entirely incorrect output.</p>
+
+  <div class="sh">Key Characteristics to Understand</div>
+  <table class="styled-table">
+    <thead><tr><th>Characteristic</th><th>What It Means in Practice</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Fluency</strong></td><td>Outputs are grammatically correct and contextually coherent — but linguistic quality does not equal factual accuracy</td></tr>
+      <tr><td><strong>Hallucination</strong></td><td>AI systems can produce plausible-sounding but entirely fabricated information, including false citations and invented statistics</td></tr>
+      <tr><td><strong>Context Sensitivity</strong></td><td>Output quality depends heavily on the quality and clarity of the input — well-constructed prompts produce significantly better results</td></tr>
+      <tr><td><strong>Non-Determinism</strong></td><td>The same prompt can produce different outputs each time — generative AI is probabilistic, not deterministic like a calculator</td></tr>
+    </tbody>
+  </table>
+
+  <div class="sh">Where It Works Well vs. Where to Be Cautious</div>
+  <div class="grey-block-grid">
+    <div class="gbi tall"><strong>Strong for</strong>Drafting, brainstorming, summarising, explaining concepts, translating, generating code templates, and structured formatting</div>
+    <div class="gbi tall"><strong>Exercise caution</strong>Legal, medical, or financial specifics; current events post-training; precise statistics; and anything requiring verified factual accuracy</div>
+  </div>
+
+  <div class="pf"><button class="btn-prev" onclick="goTo(11)">&larr; Back</button><button class="btn-next" onclick="goTo(13)">Next: Getting More from AI Tools &rarr;</button></div>
+</div>
+
+<!-- ══════════════════════════════
+     PAGE 13: PROMPTING
+══════════════════════════════ -->
+<div class="page" id="page-13">
+  <div class="eyebrow">Section 04 &mdash; AI Tools Today</div>
+  <h1 class="ptitle">4.3 Getting More<br><span>from AI Tools</span></h1>
+  <div class="intro">Using AI tools effectively is a skill that develops with practice. The way you frame your requests — your prompts — has a significant effect on the quality, relevance, and usefulness of what you receive in return.</div>
+
+  <div class="sh">Principles of Effective Prompting</div>
+  <div class="steps">
+    <div class="step-item"><div class="step-left"><div class="step-dot">1</div><div class="step-line"></div></div><div class="step-content"><div class="step-title">Be Specific</div><div class="step-body">Vague prompts produce generic outputs. The more context you provide — about your intended audience, purpose, required format, and desired tone — the more targeted and useful the result.</div></div></div>
+    <div class="step-item"><div class="step-left"><div class="step-dot">2</div><div class="step-line"></div></div><div class="step-content"><div class="step-title">Assign a Role</div><div class="step-body">Telling the AI who to be — "Act as an experienced HR manager" or "You are a plain-language editor" — focuses its style and frame of reference. This is one of the simplest and highest-impact improvements you can make to any prompt.</div></div></div>
+    <div class="step-item"><div class="step-left"><div class="step-dot">3</div><div class="step-line"></div></div><div class="step-content"><div class="step-title">Provide Examples</div><div class="step-body">If you want output in a particular style or structure, show the AI an example. Even a short sample dramatically improves consistency and alignment with what you actually need.</div></div></div>
+    <div class="step-item"><div class="step-left"><div class="step-dot">4</div><div class="step-line"></div></div><div class="step-content"><div class="step-title">Iterate and Refine</div><div class="step-body">Treat prompting as a conversation. If the first output is not right, refine your instructions and try again. Ask the AI to revise specific parts, adjust the tone, or expand on particular points.</div></div></div>
+    <div class="step-item"><div class="step-left"><div class="step-dot">5</div><div class="step-line"></div></div><div class="step-content"><div class="step-title">Always Verify</div><div class="step-body">Check facts, figures, and claims in AI-generated content — especially before sharing or acting on them. Confident presentation does not equal correctness.</div></div></div>
+  </div>
+
+  <div class="sh">Prompt Quality in Practice</div>
+  <p style="font-size:0.82rem;color:#666;margin-bottom:8px;">Example 1 — Marketing copy</p>
+  <div class="hb dark"><div class="hb-t">Weak prompt</div><p style="font-size:0.85rem;color:#777;margin:0;font-style:italic;">"Write something about our new product."</p></div>
+  <div class="hb light"><div class="hb-t">Strong prompt</div><p style="font-size:0.85rem;color:#ccc;margin:0;">"Write a 150-word product description for our new noise-cancelling headphones. The target audience is working professionals aged 25–45. The tone should be confident and premium without being overly technical. Highlight the three key benefits: 30-hour battery life, active noise cancellation, and foldable design for travel."</p></div>
+
+  <p style="font-size:0.82rem;color:#666;margin:18px 0 8px;">Example 2 — Email drafting</p>
+  <div class="hb dark"><div class="hb-t">Weak prompt</div><p style="font-size:0.85rem;color:#777;margin:0;font-style:italic;">"Write an email to a client about their invoice."</p></div>
+  <div class="hb light"><div class="hb-t">Strong prompt</div><p style="font-size:0.85rem;color:#ccc;margin:0;">"You are a professional account manager. Write a polite but direct follow-up email to a client whose invoice (#INV-1042, $3,800) is 14 days overdue. Acknowledge that they may have simply missed it, offer to resend the invoice, and include a clear payment deadline of 7 business days. Keep it under 120 words and maintain a professional, non-confrontational tone."</p></div>
+
+  <div class="sh">One More Thing — What Prompting Cannot Fix</div>
+  <div class="grey-block">Prompting improves output quality, but it cannot overcome the fundamental limitations of a model. No prompt can make an AI reliably accurate about events after its training cutoff, guarantee it will not hallucinate facts, or make it appropriate for use in regulated professional contexts without additional safeguards. <strong>Prompting shapes the output; verification is still your responsibility.</strong></div>
+
+  <div class="pf"><button class="btn-prev" onclick="goTo(12)">&larr; Back</button><button class="btn-next" onclick="goTo(14)">Begin Section 5 &rarr;</button></div>
+</div>
+
+<!-- ══════════════════════════════
+     PAGE 14: EMERGING TRENDS
+══════════════════════════════ -->
+<div class="page" id="page-14">
+  <div class="eyebrow">Section 05 &mdash; The Future of AI</div>
+  <h1 class="ptitle">5.1 Emerging<br><span>Trends</span></h1>
+  <div class="intro">AI is advancing more rapidly than almost any previous technology. While predictions carry uncertainty, several clear directions are emerging that will shape how AI is developed and deployed over the coming years.</div>
+
+  <div class="sh">Key Trends to Watch</div>
+  <div class="acc">
+    <div class="acc-item"><div class="acc-h" onclick="toggleAcc(this)">Agentic AI — From Responding to Acting <span class="acc-arr">&#9660;</span></div><div class="acc-b"><p>The next frontier beyond AI that answers questions is AI that <strong>takes actions</strong>. Agentic AI systems break down complex goals into steps, use tools, browse the web, call APIs, and execute multi-step tasks autonomously. This shifts AI from assistant to independent actor — raising important questions about oversight and accountability.</p></div></div>
+    <div class="acc-item"><div class="acc-h" onclick="toggleAcc(this)">Multimodal AI — Seeing, Hearing, and Reading Together <span class="acc-arr">&#9660;</span></div><div class="acc-b"><p>Modern AI systems increasingly process multiple types of input simultaneously — text, images, audio, video, and structured data in combination. This enables far richer and more contextual interactions, opening new applications across medicine, design, education, and scientific research.</p></div></div>
+    <div class="acc-item"><div class="acc-h" onclick="toggleAcc(this)">AI Regulation — Governance Frameworks Developing <span class="acc-arr">&#9660;</span></div><div class="acc-b"><p>Governments are actively developing frameworks to govern AI development and deployment. The EU AI Act, Australia's AI Safety Standards, and various national strategies are establishing rules around transparency, accountability, and high-risk AI systems. Regulatory awareness is becoming a professional requirement across many fields.</p></div></div>
+    <div class="acc-item"><div class="acc-h" onclick="toggleAcc(this)">AI in Science — Accelerating Discovery <span class="acc-arr">&#9660;</span></div><div class="acc-b"><p>AI is enabling scientific breakthroughs at unprecedented speed — from protein structure prediction to climate modelling and materials design. The impact across every scientific discipline is expected to deepen significantly over the coming decade, fundamentally changing how research is conducted.</p></div></div>
+    <div class="acc-item"><div class="acc-h" onclick="toggleAcc(this)">Personalised AI — Systems That Adapt to You <span class="acc-arr">&#9660;</span></div><div class="acc-b"><p>AI systems are increasingly capable of learning individual preferences and adapting their behaviour over time — creating more relevant and useful experiences. This brings significant opportunities, alongside genuine questions about privacy, dependency, and the boundaries of personalisation.</p></div></div>
+    <div class="acc-item"><div class="acc-h" onclick="toggleAcc(this)">AI &amp; Energy — The Sustainability Question <span class="acc-arr">&#9660;</span></div><div class="acc-b"><p>Training and running large AI models consumes substantial electricity — a single large model training run can emit as much carbon as several transatlantic flights. As AI deployment scales, <strong>energy consumption and environmental impact</strong> are becoming significant considerations for organisations, regulators, and the AI industry itself. Sustainable AI — including more efficient model architectures and renewable-powered data centres — is an active area of research and growing regulatory interest.</p></div></div>
+  </div>
+
+  <div class="hb neutral">
+    <div class="hb-t">How to Read These Trends</div>
+    <p style="font-size:0.84rem;color:#bbb;margin:0;line-height:1.78;">Trend predictions in AI carry real uncertainty — the field has surprised experts repeatedly. What is reliable is the direction: AI capabilities are expanding, governance is catching up, and the professional and ethical questions are intensifying. Staying informed matters more than predicting specific outcomes.</p>
+  </div>
+
+  <div class="pf"><button class="btn-prev" onclick="goTo(13)">&larr; Back</button><button class="btn-next" onclick="goTo(15)">Next: AI &amp; Careers &rarr;</button></div>
+</div>
+
+<!-- ══════════════════════════════
+     PAGE 15: CAREERS
+══════════════════════════════ -->
+<div class="page" id="page-15">
+  <div class="eyebrow">Section 05 &mdash; The Future of AI</div>
+  <h1 class="ptitle">5.2 AI &amp;<br><span>Career Pathways</span></h1>
+  <div class="intro">AI is creating entirely new career categories while transforming existing ones. Whether you are beginning your career or mid-way through it, understanding the landscape helps you make informed decisions about where to invest your development.</div>
+
+  <div class="sh">Emerging AI-Related Roles</div>
+  <div class="card-grid">
+    <div class="ic"><div class="ic-icon">&#129489;&#8205;&#128187;</div><div class="ic-title">AI/ML Engineer</div><div class="ic-body">Builds and deploys machine learning models. Requires programming, mathematics, and strong data engineering foundations.</div></div>
+    <div class="ic"><div class="ic-icon">&#128221;</div><div class="ic-title">Prompt Engineer</div><div class="ic-body">Designs effective prompts and interaction frameworks to get consistent, high-quality outputs from AI systems in specific domains.</div></div>
+    <div class="ic"><div class="ic-icon">&#128203;</div><div class="ic-title">AI Ethics Analyst</div><div class="ic-body">Evaluates AI systems for bias, fairness, and compliance with ethical standards, regulatory requirements, and organisational values.</div></div>
+    <div class="ic"><div class="ic-icon">&#128279;</div><div class="ic-title">AI Integration Specialist</div><div class="ic-body">Helps organisations assess, select, and integrate AI tools into existing workflows, systems, and technology infrastructure.</div></div>
+    <div class="ic"><div class="ic-icon">&#128202;</div><div class="ic-title">Data Analyst</div><div class="ic-body">An established and growing role — increasingly AI-augmented, with rising demand for analysts who can interpret and critically evaluate model outputs.</div></div>
+    <div class="ic"><div class="ic-icon">&#127891;</div><div class="ic-title">AI Educator &amp; Trainer</div><div class="ic-body">Develops training programs, learning resources, and upskilling pathways to help individuals and organisations build AI capability.</div></div>
+  </div>
+
+  <div class="sh">AI Literacy — A Baseline for All Professions</div>
+  <p>Beyond dedicated AI roles, <strong>AI literacy is fast becoming a baseline expectation</strong> across almost every professional field. Teachers, nurses, accountants, marketers, lawyers, and engineers are all encountering AI tools in their day-to-day work. The question is not whether AI will affect your career — it is how prepared you are to work alongside it effectively and confidently.</p>
+
+  <div class="sh">Do I Need to Be Technical?</div>
+  <div class="grey-block-grid" style="grid-template-columns:repeat(2,1fr);">
+    <div class="gbi tall"><strong>Technical background helpful</strong>AI/ML Engineer, Data Analyst, AI Integration Specialist — these roles benefit from programming and/or statistics foundations</div>
+    <div class="gbi tall"><strong>Non-technical routes viable</strong>Prompt Engineer, AI Ethics Analyst, AI Educator — these roles draw on domain expertise, writing, communication, and critical thinking rather than coding</div>
+    <div class="gbi tall"><strong>AI-augmented existing roles</strong>Most professionals will not need to change careers — they will need to evolve how they work, layering AI tools onto existing expertise</div>
+    <div class="gbi tall"><strong>The rarest skill</strong>People who understand both the technical and human dimensions of AI — including ethics, communication, and governance — are in exceptionally short supply</div>
+  </div>
+
+  <div class="enrol-banner" style="margin-top:28px;">
+    <div>
+      <h3>Ready to Build Your AI Career?</h3>
+      <p>CTDI's Diploma of Artificial Intelligence — nationally recognised, 100% online, self-paced.</p>
+    </div>
+    <a class="enrol-btn" href="https://canterburytdi.edu.au/diploma-of-ai" target="_blank">Explore the Diploma &rarr;</a>
+  </div>
+
+  <div class="pf"><button class="btn-prev" onclick="goTo(14)">&larr; Back</button><button class="btn-next" onclick="goTo(16)">Knowledge Check Quiz &rarr;</button></div>
+</div>
+
+<!-- ══════════════════════════════
+     PAGE 17: NEXT STEPS (rebuilt)
+══════════════════════════════ -->
+<div class="page" id="page-17">
+
+  <!-- Eyebrow + big heading -->
+  <div class="eyebrow" style="color:var(--grey-l);margin-bottom:10px;">You've Completed the Preview</div>
+  <h1 class="ptitle" style="font-size:clamp(2.8rem,6vw,4.2rem);line-height:1;margin-bottom:32px;">
+    Next<br><span>Steps</span>
+  </h1>
+
+  <!-- Hero block -->
+  <div style="text-align:center;padding:48px 20px 52px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:40px;">
+    <div style="font-size:3rem;margin-bottom:18px;">&#128225;</div>
+    <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--white);margin-bottom:14px;">Well Done.</h2>
+    <p style="font-size:0.92rem;color:#888;max-width:400px;margin:0 auto 28px;line-height:1.75;">You've explored the foundations of artificial intelligence — from how it works and where it's applied, through ethics, tools, and career pathways.</p>
+    <a href="https://canterburytdi.edu.au/diploma-of-ai" target="_blank"
+       style="display:inline-block;padding:13px 32px;border:2px solid var(--lime);color:var(--lime);background:transparent;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:0.82rem;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;border-radius:3px;transition:.18s;"
+       onmouseover="this.style.background='rgba(255,46,255,0.08)'" onmouseout="this.style.background='transparent'">
+      Enrol in the Diploma &rarr;
+    </a>
+  </div>
+
+  <!-- What the qualification develops -->
+  <div class="sh" style="font-size:0.72rem;">What the Qualification Develops</div>
+  <div class="card-grid" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr));margin-bottom:20px;">
+    <div class="ic">
+      <div class="ic-icon">&#129504;</div>
+      <div class="ic-title">AI Foundations</div>
+      <div class="ic-body">Deep understanding of how AI systems work — from machine learning to large language models and neural networks.</div>
+    </div>
+    <div class="ic">
+      <div class="ic-icon">&#9878;&#65039;</div>
+      <div class="ic-title">Ethics &amp; Governance</div>
+      <div class="ic-body">Applying responsible AI principles including bias, fairness, privacy, and emerging regulatory frameworks.</div>
+    </div>
+    <div class="ic">
+      <div class="ic-icon">&#128295;</div>
+      <div class="ic-title">AI Tools &amp; Practice</div>
+      <div class="ic-body">Hands-on experience with real AI tools — prompt engineering, generative AI, and workflow integration.</div>
+    </div>
+    <div class="ic">
+      <div class="ic-icon">&#128200;</div>
+      <div class="ic-title">Career Readiness</div>
+      <div class="ic-body">Positioning yourself for AI-adjacent roles and building the literacy to work confidently alongside AI in any profession.</div>
+    </div>
+  </div>
+
+  <!-- Pills -->
+  <div class="pill-wrap" style="margin-bottom:28px;">
+    <span class="pill bright">Diploma of AI</span>
+    <span class="pill bright">Nationally Recognised</span>
+    <span class="pill bright">Industry-Aligned</span>
+    <span class="pill bright">Canterbury TDI</span>
+  </div>
+
+  <!-- Enrol banner -->
+  <div class="enrol-banner">
+    <div>
+      <h3>Diploma of Artificial Intelligence</h3>
+      <p>Canterbury Training &amp; Development Institute &mdash; take the next step in your AI career. &nbsp;11287NAT &nbsp;&bull;&nbsp; RTO: 46515</p>
+    </div>
+    <a class="enrol-btn" href="https://canterburytdi.edu.au/diploma-of-ai" target="_blank">Learn More &rarr;</a>
+  </div>
+
+  <p style="font-size:0.7rem;color:#333;margin-top:24px;text-align:center;">Introduction to Artificial Intelligence &mdash; CTDI Free Resource &mdash; 2026</p>
+
+  <div class="pf"><button class="btn-prev" onclick="goTo(16)">&larr; Back to Quiz</button><div></div></div>
+
+</div><!-- end page-17 -->
+
+<!-- ══════════════════════════════
+     PAGE 17: KNOWLEDGE CHECK QUIZ
+══════════════════════════════ -->
+<div class="page" id="page-16">
+  <div class="eyebrow">Knowledge Check</div>
+  <h1 class="ptitle">Test Your<br><span>Knowledge</span></h1>
+  <div class="intro">12 questions covering all five sections of this introduction. There are no certificates — this is purely to help you check your understanding before you go.</div>
+  <div class="quiz-wrap">
+    <div class="quiz-hdr">
+      <div class="quiz-title">AI Introduction — Knowledge Check</div>
+      <div class="quiz-ctr" id="qCtr">Question 1 of 12</div>
+    </div>
+    <div class="quiz-prog"><div class="quiz-prog-fill" id="qProg" style="width:0%"></div></div>
+    <div id="qContent"></div>
+    <div class="quiz-nav">
+      <button class="btn-prev" id="qPrev" onclick="qPrevFn()" style="display:none">&larr; Prev</button>
+      <button class="btn-next" id="qNext" onclick="qNextFn()" style="display:none">Next &rarr;</button>
+    </div>
+    <div class="score-box" id="scoreBox">
+      <div class="score-num" id="scoreNum">0/12</div>
+      <div class="score-lbl">Your Score</div>
+      <p class="score-msg" id="scoreMsg"></p>
+      <div style="display:flex;gap:8px;justify-content:center;margin-top:18px;flex-wrap:wrap;">
+        <button class="btn-next" onclick="goTo(17)" style="padding:9px 22px;">Key Takeaways &rarr;</button>
+        <button class="btn-next" onclick="retakeQ()" style="padding:9px 22px;background:transparent;border:1px solid var(--lime);color:var(--lime);">&#8635; Retake</button>
+      </div>
+    </div>
+  </div>
+  <div class="pf"><button class="btn-prev" onclick="goTo(15)">&larr; Back</button><button class="btn-next" onclick="goTo(17)">Key Takeaways &rarr;</button></div>
+</div><!-- end page-16 -->
+
+    </div></div><!-- end content-inner / content-area -->
+  </div><!-- end main-layout -->
+</div><!-- end app -->
+
+<div id="toast">&#9989; Section complete!</div>
+
+<script>
+var TOTAL = 17;
+var current = 0;
+var visited = {};
+
+function startApp() {
+  document.getElementById('splash').classList.add('hidden');
+  setTimeout(function() {
+    document.getElementById('app').classList.add('active');
+  }, 650);
+}
+
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = '\u2705 ' + msg;
+  t.classList.add('show');
+  setTimeout(function() { t.classList.remove('show'); }, 3000);
+}
+
+function goTo(id) {
+  var cp = document.getElementById('page-' + current);
+  var cn = document.getElementById('nav-' + current);
+  if (cp) cp.classList.remove('active');
+  if (cn) cn.classList.remove('active');
+
+  // Mark the page we're leaving as done (green)
+  if (current !== undefined) {
+    visited[current] = true;
+    var d = document.getElementById('nav-' + current);
+    if (d && !d.classList.contains('active')) {
+      d.classList.add('done');
+    }
+  }
+
+  current = id;
+  var np = document.getElementById('page-' + id);
+  var nn = document.getElementById('nav-' + id);
+  if (np) { np.classList.add('active'); np.parentElement.scrollTop = 0; }
+  if (nn) {
+    nn.classList.remove('done');
+    nn.classList.add('active');
+    nn.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+
+  var pct = Math.round((Object.keys(visited).length / TOTAL) * 100);
+  if (pct > 100) pct = 100;
+  document.getElementById('progFill').style.width = pct + '%';
+  document.getElementById('progPct').textContent = pct + '%';
+}
+
+function toggleAcc(header) {
+  var body = header.nextElementSibling;
+  var isOpen = header.classList.contains('open');
+  var allH = header.closest('.acc').querySelectorAll('.acc-h');
+  var allB = header.closest('.acc').querySelectorAll('.acc-b');
+  allH.forEach(function(h) { h.classList.remove('open'); });
+  allB.forEach(function(b) { b.classList.remove('open'); });
+  if (!isOpen) { header.classList.add('open'); body.classList.add('open'); }
+}
+
+document.addEventListener('keydown', function(e) {
+  if ((e.key === 'Enter' || e.key === ' ') && document.activeElement && document.activeElement.classList.contains('acc-h')) {
+    e.preventDefault(); toggleAcc(document.activeElement);
+  }
+});
+document.querySelectorAll('.acc-h').forEach(function(h) {
+  h.setAttribute('tabindex', '0'); h.setAttribute('role', 'button');
+});
+
+// ─── QUIZ ENGINE ───
+var QUIZ = [
+  {q:"In plain language, AI refers to computer systems that can perform tasks which typically require human thinking — such as recognising patterns, understanding language, and making decisions. Which of the following is the most accurate plain-language definition?",
+   opts:["Software that follows a fixed set of hand-coded rules for every possible situation","Computer systems that improve by learning from data and experience rather than following fixed rules","Any computer program that processes large amounts of information","Robots that physically replicate human movement and actions"],
+   c:1,fb:"AI is distinguished from conventional software by its ability to learn from experience. Rather than following hand-coded rules for every scenario, modern AI systems adjust their internal settings through training on data — improving accuracy over time."},
+  {q:"All AI currently in use today — including ChatGPT, facial recognition, and recommendation engines — falls into which category?",
+   opts:["Artificial General Intelligence (AGI)","Artificial Superintelligence (ASI)","Artificial Narrow Intelligence (ANI)","Theory of Mind AI"],
+   c:2,fb:"All AI in use today is Narrow AI — highly capable at specific tasks but unable to transfer skills between domains. AGI (which can perform any intellectual task a human can) does not yet exist."},
+  {q:"Which of the following best explains why AI 'winters' happened in the past — and why the current wave of AI is considered different?",
+   opts:["Governments banned AI research during those periods","Previous AI was based on flawed mathematics that has since been corrected","Previous cycles stalled due to limits in computing power, data, and algorithms — all three of which have now dramatically changed","AI winters were caused by public fear rather than technical limitations"],
+   c:2,fb:"AI winters occurred when the technology hit the limits of available computing power, data, and representational capability. The current wave is sustained by vastly more powerful processors, internet-scale data, and deep learning architectures — making the foundational conditions materially different."},
+  {q:"A model that performs brilliantly on its training data but poorly in the real world is said to be:",
+   opts:["Undertrained","Overfitting","Hallucinating","Temperature-sensitive"],
+   c:1,fb:"Overfitting means the model has essentially memorised its training examples rather than learning a general principle — causing it to fail on new, unseen data. This is why rigorous testing on unseen data and ongoing monitoring after deployment are essential."},
+  {q:"In most current AI deployments in the workplace, AI is best described as:",
+   opts:["A full replacement for human workers in most tasks","A tool that augments human capability without replacing the person","A system that operates entirely independently without human oversight","An experimental technology not yet used in real organisations"],
+   c:1,fb:"Most current AI deployment is augmentation — AI enhances what humans can do without replacing them. A doctor using AI diagnostic support, a teacher using AI feedback tools, and a marketer using AI drafting assistance all remain accountable for the final outcome."},
+  {q:"Which of the following are things AI currently does NOT do well? (Choose the best answer)",
+   opts:["Processing large volumes of data rapidly","Performing repetitive tasks without fatigue","Carrying responsibility and accountability for decisions","Identifying patterns in datasets"],
+   c:2,fb:"AI systems cannot carry responsibility. When an AI decision causes harm, accountability always flows back to the humans and organisations who deployed and acted on it. AI also struggles with genuine novelty and navigating complex human situations."},
+  {q:"Bias in AI systems often arises from which of the following?",
+   opts:["Intentional discrimination by the engineers who built them","Training data that reflects historical inequities, underrepresentation, or flawed proxy metrics","The use of deep learning rather than simpler algorithms","The speed at which the model was trained"],
+   c:1,fb:"Bias is not always intentional. It can arise from historical patterns in training data, underrepresentation of certain groups, or measurement bias — where a proxy metric encodes socioeconomic or geographic discrimination. An AI system can reproduce discrimination while appearing entirely neutral."},
+  {q:"In Australia, the primary legal framework governing how organisations must handle personal information is:",
+   opts:["The AI Safety Standards 2024","The Privacy Act 1988 and the Australian Privacy Principles (APPs)","The Digital Economy Strategy","The Spam Act 2003"],
+   c:1,fb:"The Privacy Act 1988 and Australian Privacy Principles (APPs) form the primary framework. Australia also released an AI Ethics Framework and voluntary AI Safety Standards in 2024, with mandatory regulation for high-risk AI under development."},
+  {q:"Before using an AI tool professionally, which of the following is NOT a responsible practice?",
+   opts:["Checking whether using the tool is consistent with your organisation's policies","Verifying AI-generated content before publishing or acting on it","Assuming AI outputs are correct because they are grammatically fluent and confident","Considering whether the output could disadvantage or misrepresent any individual"],
+   c:2,fb:"Grammatical fluency and confident presentation do not equal factual accuracy. AI systems have no internal fact-checker — they generate statistically plausible text, not verified truth. Assuming correctness based on fluency is one of the most common and dangerous misuses of AI tools."},
+  {q:"Which of the following named AI tools is correctly matched to its category?",
+   opts:["Whisper — Generative Image tool","Midjourney — Speech & Audio tool","ElevenLabs — Speech & Audio tool","Zapier AI — Specialised Medical AI"],
+   c:2,fb:"ElevenLabs is a speech and audio tool used for voice generation and cloning. Whisper is also audio (transcription), not image. Midjourney is a generative image tool. Zapier AI is an automation and workflow agent — not specialised medical AI."},
+  {q:"Which of the following is the most accurate description of how Large Language Models (LLMs) work?",
+   opts:["They search a database of correct answers and retrieve the best match","They model statistical patterns across enormous quantities of text to predict and generate plausible sequences of words","They are programmed with comprehensive factual knowledge that is updated in real time","They understand language in the same way a human does — with genuine comprehension"],
+   c:1,fb:"LLMs generate statistically plausible text based on patterns learned during training. They do not retrieve stored facts, update in real time, or genuinely understand language. This is the root cause of hallucination — the model produces confident, well-written, but potentially incorrect output."},
+  {q:"Which of the following is the strongest prompt for getting a useful AI output?",
+   opts:['"Write something about our product."','"Write a product description."','"You are an experienced copywriter. Write a 150-word product description for our noise-cancelling headphones for working professionals aged 25–45. Tone: confident and premium. Highlight: 30-hour battery, active noise cancellation, foldable design."','"Describe headphones in a professional way."'],
+   c:2,fb:"Effective prompting requires specificity: a role for the AI, a clear task, the target audience, desired tone, format, and key details. Vague prompts produce generic outputs. The strongest prompt here assigns a persona, specifies word count, audience, tone, and the three key points to highlight."}
+];
+
+var qIdx = 0, qScore = 0, qAns = {}, qDone = false, pendingSel = null;
+
+function initQuiz() {
+  qIdx = 0; qScore = 0; qAns = {}; qDone = false; pendingSel = null;
+  if (document.getElementById('qContent')) renderQ();
+}
+
+function renderQ() {
+  var el = document.getElementById('qContent'); if (!el) return;
+  var q = QUIZ[qIdx];
+  document.getElementById('qCtr').textContent = 'Question ' + (qIdx+1) + ' of ' + QUIZ.length;
+  document.getElementById('qProg').style.width = Math.round(((qIdx+1)/QUIZ.length)*100) + '%';
+  document.getElementById('scoreBox').classList.remove('show');
+  var answered = qAns[qIdx];
+  var html = '<div class="quiz-q">' + (qIdx+1) + '. ' + q.q + '</div><div class="quiz-opts">';
+  q.opts.forEach(function(o, i) {
+    var cls = 'quiz-opt';
+    if (answered !== undefined) {
+      cls += ' qd';
+      if (i === q.c) cls += ' qc';
+      else if (i === answered) cls += ' qw';
+    } else if (i === pendingSel) { cls += ' sel'; }
+    html += '<div class="' + cls + '" onclick="selectOpt(' + i + ')">';
+    html += '<div class="quiz-radio"></div>';
+    html += '<span>' + o + '</span></div>';
+  });
+  html += '</div>';
+  if (answered === undefined && pendingSel !== null) {
+    html += '<button id="qConfirm" class="btn-next" style="margin-top:14px;padding:9px 24px;" onclick="ansQ()">Confirm Answer</button>';
+  }
+  if (answered !== undefined) {
+    var ok = answered === q.c;
+    html += '<div class="quiz-fb show ' + (ok ? 'ok' : 'no') + '">' + (ok ? '&#9989; ' : '&#10060; ') + q.fb + '</div>';
+  }
+  el.innerHTML = html;
+  document.getElementById('qNext').style.display = answered !== undefined ? 'flex' : 'none';
+  document.getElementById('qNext').textContent = qIdx < QUIZ.length-1 ? 'Next \u2192' : 'See Results \u2192';
+  document.getElementById('qPrev').style.display = qIdx > 0 ? 'flex' : 'none';
+}
+
+function selectOpt(i) {
+  if (qAns[qIdx] !== undefined) return;
+  pendingSel = i;
+  renderQ();
+}
+
+function ansQ() {
+  if (pendingSel === null || qAns[qIdx] !== undefined) return;
+  qAns[qIdx] = pendingSel;
+  if (pendingSel === QUIZ[qIdx].c) qScore++;
+  pendingSel = null;
+  renderQ();
+}
+
+function qNextFn() { pendingSel = null; if (qIdx < QUIZ.length-1) { qIdx++; renderQ(); } else showScore(); }
+function qPrevFn() { pendingSel = null; if (qIdx > 0) { qIdx--; renderQ(); } }
+
+function showScore() {
+  var pct = Math.round((qScore/QUIZ.length)*100);
+  document.getElementById('qContent').innerHTML = '';
+  document.getElementById('qNext').style.display = 'none';
+  document.getElementById('qPrev').style.display = 'none';
+  document.getElementById('qCtr').textContent = 'Complete';
+  document.getElementById('qProg').style.width = '100%';
+  var sb = document.getElementById('scoreBox'); sb.classList.add('show');
+  document.getElementById('scoreNum').textContent = qScore + '/' + QUIZ.length;
+  var msg = pct>=90 ? '&#127942; Outstanding — excellent grasp of all five sections.' :
+            pct>=70 ? '&#9989; Well done! Review the questions you missed.' :
+            pct>=50 ? '&#128218; Good effort. Go back over any sections that tripped you up.' :
+                      '&#128260; Worth revisiting the content before your formal study.';
+  document.getElementById('scoreMsg').innerHTML = '<strong style="color:var(--lime);">' + pct + '%</strong> &mdash; ' + msg;
+  var n = document.getElementById('nav-16'); if (n) n.classList.add('done');
+}
+
+function retakeQ() { qIdx=0; qScore=0; qAns={}; qDone=false; pendingSel=null; renderQ(); }
+
+// Initialise quiz when navigating to page 16
+var _origGoTo = goTo;
+goTo = function(id) { _origGoTo(id); if (id===16) initQuiz(); };
+
+visited[0] = true;
+</script>
+</body>
+</html>
